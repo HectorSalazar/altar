@@ -12,9 +12,10 @@ if (!['http:', 'https:'].includes(apiOrigin.protocol) || !['127.0.0.1', 'localho
   throw new Error('ALTAR_DEV_ORIGIN debe ser el origen HTTP o HTTPS de una API local.');
 }
 const apiTransport = apiOrigin.protocol === 'https:' ? https : http;
-const visitorRoutes = new Map([
+const publicRoutes = new Map([
   ['/api/public/visitor-form', 'GET'],
   ['/api/public/visitors', 'POST'],
+  ['/api/public/testimonials', 'GET'],
 ]);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf', '.eot': 'application/vnd.ms-fontobject' };
 const pageSlugs = ['yoelijolapureza', 'cree', 'comparte', 'viajes-misioneros', 'casas-de-vida', 'nuestro-legado', 'pastores', 'libreria'];
@@ -24,7 +25,7 @@ function selectHeaders(headers, names) {
   return Object.fromEntries(names.filter(name => headers[name] !== undefined).map(name => [name, headers[name]]));
 }
 
-function proxyVisitorRequest(request, response, pathname) {
+function proxyPublicRequest(request, response, pathname) {
   const headers = selectHeaders(request.headers, ['host', 'origin', 'cookie', 'content-type', 'content-length', 'accept', 'x-visitor-token']);
   // PHP compares the browser's Origin with Host and uses a cookie for the form token.
   const upstream = apiTransport.request(new URL(pathname, apiOrigin), { method: request.method, headers }, incoming => {
@@ -37,7 +38,7 @@ function proxyVisitorRequest(request, response, pathname) {
     if (response.destroyed) return;
     if (response.headersSent) { response.destroy(); return; }
     response.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    response.end(JSON.stringify({ error: 'El servicio de registro no está disponible.' }));
+    response.end(JSON.stringify({ error: 'El servicio no está disponible.' }));
   });
   response.on('close', () => {
     if (!response.writableFinished) upstream.destroy();
@@ -53,10 +54,10 @@ const server = http.createServer((request, response) => {
     pathname = decodeURIComponent(url.pathname);
   }
   catch { response.writeHead(400); response.end('Solicitud inválida'); return; }
-  if (visitorRoutes.has(pathname)) {
-    const method = visitorRoutes.get(pathname);
+  if (publicRoutes.has(pathname)) {
+    const method = publicRoutes.get(pathname);
     if (request.method !== method) { response.writeHead(405, { Allow: method }); response.end(); return; }
-    proxyVisitorRequest(request, response, pathname);
+    proxyPublicRequest(request, response, pathname);
     return;
   }
   if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405); response.end(); return; }

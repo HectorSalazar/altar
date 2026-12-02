@@ -4,6 +4,7 @@
   const slug = document.currentScript.dataset.page;
   const root = new URL('../../', document.currentScript.src);
   const splitTemplates = new Map();
+  const preview = window.parent !== window && new URLSearchParams(location.search).get('altar-preview') === '1';
 
   function publicUrl(value, allowContact = false) {
     if (typeof value !== 'string' || !value.trim() || /[\u0000-\u001f\u007f]/.test(value)) return null;
@@ -137,29 +138,32 @@
     });
   }
 
+  function createTestimony(body, author, detail) {
+    if (typeof body !== 'string' || !body.trim() || typeof author !== 'string' || !author.trim()) return null;
+    const figure = document.createElement('figure');
+    figure.className = 'testimony';
+    const blockquote = document.createElement('blockquote');
+    blockquote.textContent = `“${body.trim()}”`;
+    const caption = document.createElement('figcaption');
+    caption.textContent = author.trim();
+    if (typeof detail === 'string' && detail.trim()) {
+      const detailText = document.createElement('span');
+      detailText.textContent = detail.trim();
+      caption.append(detailText);
+    }
+    figure.append(blockquote, caption);
+    return figure;
+  }
+
   function renderTestimonials(fields) {
     document.querySelectorAll('[data-cms-testimonials]').forEach(grid => {
       grid.querySelectorAll('[data-cms-generated-testimony]').forEach(figure => figure.remove());
       const fieldGroup = grid.dataset.cmsTestimonials || 'testimonios';
       for (let index = 1; index <= 3; index += 1) {
         const prefix = `${fieldGroup}.testimonio-${index}`;
-        const quote = fields[`${prefix}.cita`];
-        const name = fields[`${prefix}.nombre`];
-        const detail = fields[`${prefix}.detalle`];
-        if (typeof quote !== 'string' || !quote.trim() || typeof name !== 'string' || !name.trim()) continue;
-        const figure = document.createElement('figure');
-        figure.className = 'testimony';
+        const figure = createTestimony(fields[`${prefix}.cita`], fields[`${prefix}.nombre`], fields[`${prefix}.detalle`]);
+        if (!figure) continue;
         figure.setAttribute('data-cms-generated-testimony', '');
-        const blockquote = document.createElement('blockquote');
-        blockquote.textContent = `“${quote.trim()}”`;
-        const caption = document.createElement('figcaption');
-        caption.textContent = name.trim();
-        if (typeof detail === 'string' && detail.trim()) {
-          const detailText = document.createElement('span');
-          detailText.textContent = detail.trim();
-          caption.append(detailText);
-        }
-        figure.append(blockquote, caption);
         grid.append(figure);
       }
       grid.hidden = !grid.children.length;
@@ -251,7 +255,7 @@
     element.closest('[data-cms-media-container]')?.setAttribute('data-cms-media-removed', '');
   }
 
-  function updatePicture(picture) {
+  function updatePicture(picture, cleanups) {
     if (picture.querySelector('img[src], img[srcset]')) return;
     const sources = [...picture.querySelectorAll('source[srcset]')].map(source => (
       source.media ? window.matchMedia(source.media) : null
@@ -259,11 +263,16 @@
     const syncVisibility = () => {
       picture.toggleAttribute('data-cms-media-removed', !sources.some(query => !query || query.matches));
     };
+    const originallyRemoved = picture.hasAttribute('data-cms-media-removed');
     syncVisibility();
     sources.forEach(query => query?.addEventListener('change', syncVisibility));
+    cleanups?.push(() => {
+      sources.forEach(query => query?.removeEventListener('change', syncVisibility));
+      picture.toggleAttribute('data-cms-media-removed', originallyRemoved);
+    });
   }
 
-  function apply(page) {
+  function apply(page, cleanups) {
     if (typeof page.title === 'string' && page.title.trim()) document.title = page.title;
     const fields = page.fields && typeof page.fields === 'object' ? { ...page.fields } : {};
     const missionKey = 'sobre-nosotros.parrafo-5';
@@ -272,7 +281,7 @@
       fields[missionKey] = fields[missionKey].replace(/ \(Conectar - Formar - Enviar\)\.\s*$/, '.');
     }
     if (slug === 'home') {
-      for (const key of ['registro.titulo', 'registro.texto-acceso']) {
+      for (const key of ['registro.titulo', 'registro.texto-acceso', 'sobre-nosotros.texto-video']) {
         if (typeof fields[key] === 'string' && !fields[key].trim()) delete fields[key];
       }
       prepareAnnouncements(fields);
@@ -280,7 +289,7 @@
     const changedSplits = [];
     for (const [element, { children, keys }] of splitTemplates) {
       if (!element.classList.contains('splitting') || !keys.some(key => typeof fields[key] === 'string')) continue;
-      element.replaceChildren(...children);
+      element.replaceChildren(...children.map(node => node.cloneNode(true)));
       changedSplits.push(element);
     }
 
@@ -300,7 +309,7 @@
         if (typeof content === 'string') element.setAttribute(attribute, content);
       });
     }
-    pictures.forEach(updatePicture);
+    pictures.forEach(picture => updatePicture(picture, cleanups));
 
     for (const property of ['background', 'background-mobile']) {
       const binding = `data-cms-${property}`;
@@ -336,6 +345,159 @@
     if (keys.length) splitTemplates.set(element, { children: [...element.childNodes].map(node => node.cloneNode(true)), keys });
   });
 
+  function protectPreview() {
+    const referrer = document.createElement('meta');
+    referrer.name = 'referrer';
+    referrer.content = 'no-referrer';
+    const policy = document.createElement('meta');
+    policy.httpEquiv = 'Content-Security-Policy';
+    policy.content = "script-src 'self'; connect-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; frame-src 'none'; object-src 'none'; form-action 'none'";
+    document.head.append(referrer, policy);
+    document.documentElement.style.overflowAnchor = 'none';
+
+    function guardLink(event) {
+      const link = event.target instanceof Element ? event.target.closest('a[href], area[href]') : null;
+      if (!link) return;
+      const target = link.getAttribute('target')?.toLowerCase();
+      const href = link.getAttribute('href');
+      const sameFrame = event.type === 'click' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey
+        && !link.hasAttribute('download') && (!target || target === '_self');
+      if (sameFrame && href.startsWith('#')) return;
+      event.preventDefault();
+      if (!sameFrame) return;
+      try {
+        const url = new URL(href, document.baseURI);
+        if (url.origin === location.origin && url.pathname === location.pathname
+            && (!url.search || url.search === location.search) && url.hash) location.hash = url.hash;
+      } catch { /* Invalid destinations are inert too. */ }
+    }
+    document.addEventListener('click', guardLink, true);
+    document.addEventListener('auxclick', guardLink, true);
+    document.addEventListener('submit', event => {
+      if (event.target.method === 'dialog') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  }
+
+  function restorePreview(mutations) {
+    // Reattach the original nodes so their public event listeners stay in place.
+    for (let i = mutations.length - 1; i >= 0; i -= 1) {
+      const { type, target, attributeName, oldValue, addedNodes, removedNodes, nextSibling } = mutations[i];
+      if (type === 'attributes') {
+        if (oldValue === null) target.removeAttribute(attributeName);
+        else target.setAttribute(attributeName, oldValue);
+      } else if (type === 'characterData') {
+        target.data = oldValue;
+      } else {
+        for (const node of addedNodes) {
+          if (node.parentNode === target) node.remove();
+        }
+        const next = nextSibling?.parentNode === target ? nextSibling : null;
+        for (const node of removedNodes) target.insertBefore(node, next);
+      }
+    }
+  }
+
+  function installPreview() {
+    protectPreview();
+    const origin = location.origin;
+    const post = (type, values = {}) => window.parent.postMessage({ type, slug, ...values }, origin);
+    const status = state => post('altar:preview-status', { state });
+    let previousMutations = [];
+    let cleanups = [];
+    let previousContent;
+    let selected = null;
+    let lastFocusRequest;
+    let scrollPending = false;
+    let viewportWidth = window.innerWidth;
+    let resizeTimer;
+
+    function render(message, selector) {
+      const fields = Object.fromEntries(Object.entries(message.fields).filter(([, value]) => typeof value === 'string'));
+      const content = JSON.stringify([message.title, fields, selector]);
+      if (content === previousContent) return;
+      const openAnnouncements = new Set([...document.querySelectorAll('[data-announcements] details[open]')].map(details =>
+        details.closest('article')?.getAttribute('aria-labelledby')?.replace(/^announcement-title$/, 'announcement-title-campana')));
+      cleanups.forEach(cleanup => cleanup());
+      cleanups = [];
+      restorePreview(previousMutations);
+      previousContent = undefined;
+      const observer = new MutationObserver(() => {});
+      observer.observe(document.documentElement, {
+        subtree: true, childList: true, attributes: true, attributeOldValue: true, characterData: true, characterDataOldValue: true
+      });
+      try {
+        const applied = apply({ title: message.title, fields }, cleanups);
+        document.dispatchEvent(new CustomEvent('altar:cms-preview-update', { detail: { fields: applied, selector } }));
+        document.querySelectorAll('[data-announcements] details').forEach(details => {
+          const id = details.closest('article')?.getAttribute('aria-labelledby')?.replace(/^announcement-title$/, 'announcement-title-campana');
+          if (openAnnouncements.has(id)) details.open = true;
+        });
+        previousContent = content;
+      } finally {
+        previousMutations = observer.takeRecords();
+        observer.disconnect();
+        if (previousContent === undefined) {
+          cleanups.forEach(cleanup => cleanup());
+          cleanups = [];
+          restorePreview(previousMutations);
+          previousMutations = [];
+        }
+      }
+    }
+
+    function reportSelection() {
+      if (!selected) return status('shown');
+      let section;
+      try { section = document.querySelector(selected); } catch { return status('unavailable'); }
+      if (!section) return status('unavailable');
+      if (section.closest('[hidden]') || !section.getClientRects().length) return status('hidden');
+      if (scrollPending) {
+        const margin = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+        window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - margin, behavior: 'instant' });
+        scrollPending = false;
+      }
+      status('shown');
+    }
+
+    window.addEventListener('resize', () => {
+      if (viewportWidth === window.innerWidth) return;
+      viewportWidth = window.innerWidth;
+      window.clearTimeout(resizeTimer);
+      if (!selected) return;
+      resizeTimer = window.setTimeout(() => {
+        scrollPending = Boolean(selected);
+        if (scrollPending) reportSelection();
+      }, 100);
+    });
+
+    window.addEventListener('message', event => {
+      const message = event.data;
+      if (event.source !== window.parent || event.origin !== origin || message?.type !== 'altar:preview-update'
+          || message.slug !== slug || typeof message.title !== 'string' || !message.fields
+          || typeof message.fields !== 'object' || Array.isArray(message.fields)) return;
+      const selector = typeof message.selector === 'string' && message.selector.trim() ? message.selector : null;
+      const focusRequested = Number.isSafeInteger(message.focusRequest) && message.focusRequest !== lastFocusRequest;
+      if (focusRequested) lastFocusRequest = message.focusRequest;
+      if (selector !== selected || focusRequested) scrollPending = Boolean(selector);
+      if (selector !== selected) {
+        selected = selector;
+        document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
+      }
+      try {
+        render(message, selector);
+        reportSelection();
+      } catch {
+        status('unavailable');
+      }
+    });
+    const announce = () => requestAnimationFrame(() => post('altar:preview-ready'));
+    if (document.readyState === 'loading' || document.readyState === 'interactive') {
+      document.addEventListener('DOMContentLoaded', announce, { once: true });
+    } else announce();
+  }
+
   async function readPublic(route) {
     if (!['http:', 'https:'].includes(root.protocol)) return null;
     try {
@@ -348,14 +510,53 @@
     } catch { return null; }
   }
 
-  const ready = readPublic(`api/public/pages/${slug}`)
+  async function loadCommunityTestimonials(section) {
+    const result = await readPublic('api/public/testimonials');
+    if (!Array.isArray(result?.testimonials)) return;
+    const figures = result.testimonials.map(entry => {
+      const author = typeof entry?.author === 'string' ? entry.author.trim() : '';
+      return createTestimony(entry?.body, author || 'Anónimo', entry?.detail);
+    }).filter(Boolean);
+    if (!figures.length) return;
+    const [featured, ...additionalFigures] = figures;
+    const list = section.querySelector('.stories-testimonials');
+    list.append(featured);
+    if (additionalFigures.length) {
+      const more = document.createElement('details');
+      more.className = 'stories-more';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Más testimonios';
+      const additional = document.createElement('div');
+      additional.append(...additionalFigures);
+      more.append(summary, additional);
+      list.append(more);
+    }
+    list.hidden = false;
+    section.querySelector('.stories-status').hidden = true;
+  }
+
+  const ready = preview ? Promise.resolve({}) : readPublic(`api/public/pages/${slug}`)
     .then(result => result?.page?.slug === slug ? apply(result.page) : {})
     .catch(() => ({}));
-  window.ALTAR_CMS = { ready, publicUrl };
+  window.ALTAR_CMS = { ready, publicUrl, preview };
+  if (preview) installPreview();
+
+  const communityTestimonials = document.querySelector('[data-community-testimonials]');
+  if (communityTestimonials) void loadCommunityTestimonials(communityTestimonials);
+
+  const storyForm = document.querySelector('.stories-form');
+  storyForm?.addEventListener('submit', event => {
+    const message = storyForm.elements.namedItem('text');
+    message.value = message.value.trim();
+    if (message.value) return;
+    event.preventDefault();
+    message.reportValidity();
+  });
 
   const intranetLink = document.querySelector('[data-intranet-link]');
   if (intranetLink) {
-    readPublic('api/health').then(result => {
+    if (preview) intranetLink.hidden = false;
+    else readPublic('api/health').then(result => {
       if (result?.status === 'ok') intranetLink.hidden = false;
     });
   }

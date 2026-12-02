@@ -101,4 +101,5 @@
 
   refresh();
   window.ALTAR_CMS?.ready.then(refresh);
+  document.addEventListener('altar:cms-preview-update', refresh);
 })();

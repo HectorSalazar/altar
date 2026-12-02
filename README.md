@@ -64,7 +64,7 @@ Nuestro legado dispone de una enseñanza identificada de Hernán Paredes y espac
 
 El formulario está desplegado en `#bienvenido` y tiene accesos desde la portada y el menú de Inicio. Solicita nombre y apellido, edad, cumpleaños, distrito, correo, estado civil y si tiene hijos. Las edades de los hijos son opcionales. El consentimiento permite usar los datos para contactar a la persona y acompañar su integración.
 
-Con la API activa, solicita un token de sesión a `/api/public/visitor-form` y entrega el registro a `/api/public/visitors`. Conserva el identificador del intento para evitar duplicados. La vista de GitHub Pages muestra los campos y ofrece contacto por WhatsApp.
+Con la API activa, solicita un token de sesión a `/api/public/visitor-form` y entrega el registro a `/api/public/visitors`. Conserva el identificador del intento para evitar duplicados. GitHub Pages muestra la opción de contacto por WhatsApp. El registro en línea aparece cuando está disponible la API.
 
 En la intranet, **Integrantes** muestra las fichas y el seguimiento. El aula de Charisma requiere una cuenta habilitada y cursos asignados.
 

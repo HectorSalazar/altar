@@ -1,5 +1,6 @@
 /* Home: room for images, concise content, and clear next steps. */
 .altar-site {
+  --home-content-max: 1100px;
   --home-gutter: clamp(20px, 3.4vw, 40px);
   --home-section-inset: clamp(54px, 7vw, 96px);
   --home-band-inset: clamp(40px, 5vw, 72px);
@@ -10,7 +11,17 @@
   --home-compact-inset: clamp(18px, 2.2vw, 26px);
   --home-card-gap: clamp(18px, 2vw, 26px);
 }
-.altar-site .altar-container { width: min(1280px, calc(100% - 2 * var(--home-gutter))); }
+.altar-site :is(.altar-container, .altar-footer-inner) {
+  width: min(var(--home-content-max), calc(100% - 2 * var(--home-gutter)));
+  margin-inline: auto;
+}
+.altar-site .main-nav .main-nav-sub {
+  width: calc(100% - 2 * var(--home-gutter));
+  margin-inline: auto;
+  padding-inline: 0;
+  flex-grow: 0;
+}
+.altar-site .main-nav:not(.mobile-on) .inner-nav > ul > li:last-child { margin-inline-end: 0; }
 .altar-site main > .altar-section { padding-block: var(--home-section-inset); }
 .altar-site .section-heading-line { margin-bottom: var(--home-heading-gap); }
 .altar-site .split-heading { margin-bottom: var(--home-block-gap); }
@@ -18,15 +29,22 @@
 
 .altar-site .main-one-hero .section-descr { max-width: 32ch; }
 .altar-site .main-hero-actions { gap: clamp(14px, 2vw, 24px); }
-.altar-site .main-hero-bottom { left: var(--home-gutter); }
+.altar-site .main-hero-bottom {
+  left: var(--home-gutter);
+  right: max(var(--home-gutter), var(--whatsapp-clearance) + env(safe-area-inset-right, 0px));
+}
 .altar-site .main-hero-signature { margin-top: clamp(16px, 2.5vw, 24px); }
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero-intro-playing .main-hero-signature > span {
-    animation: altar-signature-glow 1s ease-in-out
-      calc(var(--hero-delay) + var(--hero-duration, 600ms)) 1;
+    animation: altar-signature-glow 5s ease-in-out
+      calc(var(--hero-delay) + var(--hero-duration, 600ms)) infinite;
   }
   @keyframes altar-signature-glow {
-    45% {
+    0%, 20%, 100% {
+      color: revert-layer;
+      text-shadow: none;
+    }
+    9% {
       color: #fff7e8;
       text-shadow: 0 0 6px #fff1d8cc, 0 0 14px #f3dbb76b;
     }
@@ -122,10 +140,19 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   .altar-site .hero-carousel-open { transform: none !important; }
 }
 .altar-site .welcome-strip {
+  --welcome-strip-divider: #bc9d76;
   gap: var(--home-card-gap);
   padding: clamp(16px, 2vw, 26px) var(--home-gutter);
+  background: var(--altar-hero-ivory);
+  border-bottom-color: var(--altar-line);
 }
-.altar-site .welcome-strip > a { min-width: 0; color: var(--altar-ink); text-decoration: none; }
+.altar-site .welcome-strip > a {
+  min-width: 0;
+  border-right-color: var(--welcome-strip-divider);
+  color: var(--altar-ink);
+  text-decoration: none;
+}
+.altar-site .welcome-strip strong { color: var(--altar-ink); font-weight: 600; }
 .altar-site .welcome-strip strong .arrow-icon { float: none; margin: 0; font-size: inherit; }
 .altar-site .welcome-strip > a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .altar-site .welcome-strip > a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
@@ -143,18 +170,13 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
     padding: 11px 0;
     border: 0;
   }
-  .altar-site .welcome-strip > a + a { border-top: 1px solid var(--altar-line); }
+  .altar-site .welcome-strip > a + a { border-top: 1px solid var(--welcome-strip-divider); }
   .altar-site .welcome-strip .strip-label { max-width: none; margin: 0; font-size: .75rem; }
   .altar-site .welcome-strip strong { font-size: var(--altar-text-action); text-align: start; }
   .altar-site .welcome-strip > a:focus-visible { outline-offset: 2px; }
 }
 
-/* The title, video, and vision and mission columns share the same width. */
 .altar-site main > .about-section { padding-block-end: var(--home-band-inset); }
-.altar-site .about-section :is(.about-statement, .about-presentation, .beliefs-grid) {
-  width: min(100%, 880px);
-  margin-inline: auto;
-}
 .altar-site .about-section :is(.about-statement, .beliefs-grid) { text-align: left; }
 .altar-site .about-section .about-statement { margin-bottom: var(--home-heading-gap); }
 .altar-site .about-section .beliefs-grid { gap: var(--home-block-gap); margin-top: var(--home-block-gap); }
@@ -167,74 +189,6 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   font-weight: 600;
 }
 .altar-site .about-section .community-frame { margin: 0; }
-.altar-site .about-section .family-video-trigger { overflow: hidden; background: #eff1f5; }
-.altar-site .about-section .family-video-trigger img {
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  object-position: center;
-  background: inherit;
-}
-.altar-site .about-section .family-video-trigger::before {
-  background: #eff1f599;
-  pointer-events: none;
-  transition: opacity 240ms ease;
-}
-.altar-site .about-section .family-video-trigger:is([data-family-intro-pending], [data-family-intro-playing]):not(:focus-visible)::before { opacity: 0; }
-.altar-site .about-section .family-video-play {
-  inset: 0;
-  align-content: center;
-  gap: clamp(10px, 1.5vw, 20px);
-  padding: clamp(14px, 3.2vw, 40px);
-  transform: none;
-  color: #181818;
-  text-align: center;
-  text-shadow: none;
-  white-space: normal;
-  transition: opacity 240ms ease;
-}
-.altar-site .family-video-headline {
-  max-width: 17ch;
-  font-size: clamp(23px, 3.25vw, 44px);
-  font-weight: 650;
-  letter-spacing: -.038em;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-.altar-site .family-video-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  padding: 4px 14px 4px 4px;
-  border: 1px solid #18181829;
-  border-radius: 999px;
-  background: #ffffffb8;
-  font-size: clamp(13px, 1.15vw, 16px);
-  line-height: 1.3;
-}
-.altar-site .about-section .family-video-icon {
-  flex: 0 0 auto;
-  width: clamp(36px, 3.7vw, 50px);
-  border-color: #18181836;
-  background: #181818;
-  color: #fff;
-}
-.altar-site .about-section .family-video-icon::after {
-  border-block-width: clamp(5px, .55vw, 7px);
-  border-left-width: clamp(8px, .9vw, 12px);
-}
-.altar-site .about-section .family-video-trigger:is(:hover, :focus-visible) .family-video-icon {
-  background: #fff;
-  color: #181818;
-  border-color: #18181836;
-}
-@media (prefers-reduced-motion: reduce) {
-  .altar-site .about-section .family-video-trigger::before,
-  .altar-site .about-section .family-video-play { transition: none; }
-}
 .altar-site .about-presentation-motto {
   margin: clamp(18px, 2.35vw, 32px) 0 0;
   color: var(--altar-ink);
@@ -258,13 +212,11 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   grid-template-rows: auto 1fr;
   align-items: start;
   gap: 22px clamp(30px, 4vw, 54px);
-  max-width: 1100px;
   padding-block: clamp(38px, 4.2vw, 62px);
 }
 .altar-site .identity-layout:has(> .identity-photo[data-cms-media-removed]) {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "intro" "values";
-  max-width: 880px;
 }
 .altar-site .identity-photo {
   grid-area: photo;
@@ -316,8 +268,6 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
 .altar-site .pastors-grid {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--home-heading-gap);
-  max-width: 1100px;
-  margin-inline: auto;
   margin-top: var(--home-subsection-gap);
   padding-top: 0;
   border-top: 0;
@@ -389,10 +339,7 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
 }
 
 .altar-site main > .messages-section { padding-block: 0; }
-.altar-site .messages-section > .altar-container {
-  max-width: 1100px;
-  padding-block: var(--home-band-inset);
-}
+.altar-site .messages-section > .altar-container { padding-block: var(--home-band-inset); }
 .altar-site .messages-section-title {
   margin: 0 0 clamp(12px, 1.5vw, 20px);
   font-size: var(--altar-text-label);
@@ -455,7 +402,6 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   background: #ebe5dc;
   scroll-margin-top: 16px;
 }
-.altar-site .general-announcements > .altar-container { max-width: 1100px; }
 .altar-site .announcements-intro { margin: 10px 0 var(--home-heading-gap); color: #534e47; font-size: 16px; }
 .altar-site .announcements-list { display: grid; gap: var(--home-card-gap); }
 .altar-site .announcement-card {
@@ -629,7 +575,8 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
 .altar-site .program-card .program-top { gap: 8px 12px; margin-bottom: 16px; }
 .altar-site .program-card .program-top .eyebrow { color: #403b33; }
 .altar-site .program-card .program-badge { flex-shrink: 0; background: #f3f0eb; }
-.altar-site .program-card h3 { margin: 0 0 12px; font-size: clamp(31px, 3.1vw, 42px); line-height: 1.12; letter-spacing: -.035em; }
+.altar-site .program-card h3,
+.altar-site .family-activity-title { margin: 0 0 12px; font-size: clamp(31px, 3.1vw, 42px); line-height: 1.12; letter-spacing: -.035em; }
 .altar-site .program-card p { max-width: 34ch; margin-bottom: 20px; color: #38342e; }
 .altar-site .program-card .program-actions { width: 100%; margin-top: auto; }
 .altar-site .program-card .altar-button { justify-content: space-between; }
@@ -701,24 +648,175 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
 .altar-site .missions-grid { gap: var(--home-card-gap); }
 .altar-site #misiones .missions-contact { margin-top: var(--home-heading-gap); border-color: #666058; }
 
-/* Show real destinations while approved testimonies are being collected. */
 .altar-site .stories-section { background: #fff; }
-.altar-site .stories-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--home-block-gap); align-items: center; }
-.altar-site .stories-intro .display-title { margin: 20px 0 24px; font-size: clamp(36px, 4vw, 54px); }
-.altar-site .stories-intro > p { max-width: 39ch; color: #55514a; font-size: 17px; line-height: 1.7; }
-.altar-site .stories-intro > .text-link { margin-top: 14px; }
-.altar-site .stories-links { display: grid; border-top: 1px solid #d9d2c9; }
-.altar-site .stories-links > a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: var(--home-compact-inset) 0; border-bottom: 1px solid #d9d2c9; color: #25231f; text-decoration: none; font-size: clamp(21px, 2.4vw, 31px); }
-.altar-site .stories-links > a:hover { color: #6f5134; }
-.altar-site .stories-links > a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.altar-site .stories-testimonials:not([hidden]) { display: grid; gap: 20px; margin-bottom: 28px; }
-.altar-site .stories-testimonials article { border-left: 2px solid #b9a485; padding-left: 20px; }
+.altar-site .stories-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  min-height: clamp(380px, 37vw, 455px);
+  border: 1px solid #3b3632;
+  background: #23201e;
+  color: #f6f3ed;
+}
+.altar-site .stories-intro { align-self: center; padding: clamp(28px, 4.1vw, 58px) clamp(24px, 3.8vw, 52px); }
+.altar-site .stories-intro .eyebrow { color: var(--altar-ivory); letter-spacing: .14em; }
+.altar-site .stories-intro .display-title {
+  max-width: 13ch;
+  margin: 16px 0 22px;
+  color: inherit;
+  font-size: clamp(39px, 4.4vw, 61px);
+  overflow-wrap: anywhere;
+}
+.altar-site .stories-status { max-width: 37ch; margin: 0; color: #e7dfd5; font-size: 17px; line-height: 1.7; }
+.altar-site .stories-compose { margin-top: clamp(22px, 3vw, 36px); }
+.altar-site .stories-compose .altar-button {
+  max-width: 100%;
+  min-height: 48px;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 3px;
+  background: var(--altar-ivory);
+  white-space: normal;
+}
+.altar-site .stories-compose .altar-button:hover { background: #fff; }
+.altar-site .stories-compose summary { list-style: none; }
+.altar-site .stories-compose summary::-webkit-details-marker { display: none; }
+.altar-site .stories-compose[open] summary > [aria-hidden] { transform: rotate(180deg); }
+.altar-site .stories-form { display: grid; gap: 10px; max-width: 31rem; margin-top: 18px; }
+.altar-site .stories-form label { color: inherit; font-weight: 600; }
+.altar-site .stories-form textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--altar-line);
+  border-radius: 4px;
+  background: var(--altar-wash);
+  color: var(--altar-ink);
+  font: inherit;
+  resize: vertical;
+}
+.altar-site .stories-form p { margin: 0; color: var(--altar-ivory); font-size: 14px; }
+.altar-site .stories-form button { justify-self: start; margin-top: 4px; }
+.altar-site .stories-whatsapp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; min-height: 44px; margin-top: 6px; color: var(--altar-ivory); font-size: 14px; }
+.altar-site .stories-whatsapp > span:first-child { color: #f6f3ed; font-weight: 600; white-space: nowrap; }
+.altar-site .stories-whatsapp:hover { text-decoration: underline; }
+.altar-site .stories-section :is(summary, textarea, button, a):focus-visible { outline: 2px solid var(--altar-ivory); outline-offset: 4px; }
+.altar-site .stories-testimonials .testimony {
+  margin: 0;
+  padding-inline-start: clamp(15px, 1.65vw, 23px);
+  border-inline-start: 1px solid #d8d1c88c;
+  overflow-wrap: anywhere;
+}
+.altar-site .stories-testimonials blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: normal clamp(20px, 2.15vw, 29px)/1.52 Lora, Georgia, serif;
+  white-space: pre-wrap;
+}
+.altar-site .stories-testimonials figcaption { margin-top: 12px; color: var(--altar-ivory); font-size: 14px; font-weight: 600; }
+.altar-site .stories-testimonials figcaption span { display: block; margin-top: 3px; font-weight: 400; }
+.altar-site .stories-more { margin-top: 12px; }
+.altar-site .stories-more summary { min-height: 44px; padding: 10px 0; color: var(--altar-ivory); font-size: 14px; cursor: pointer; }
+.altar-site .stories-more[open] > div { display: grid; gap: 22px; margin-top: 10px; }
+.altar-site .stories-more blockquote { font-size: clamp(19px, 1.8vw, 23px); }
+.altar-site .stories-photo { position: relative; overflow: hidden; background: #38312d; }
+.altar-site .stories-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 72%;
+  filter: saturate(.8);
+}
+.altar-site .stories-photo::before,
+.altar-site .stories-photo::after { position: absolute; z-index: 1; pointer-events: none; content: ''; }
+.altar-site .stories-photo::before {
+  inset: 0;
+  background: linear-gradient(90deg, #23201e38, transparent 55%), linear-gradient(0deg, #2118134d, transparent 58%);
+}
+.altar-site .stories-photo::after {
+  inset: -18% 13% -18% auto;
+  width: 15%;
+  border-inline: 1px solid #f6f3ed40;
+  background: #f6f3ed08;
+  transform: skewX(-26deg);
+}
 
-.altar-site :is(.event-list, .branches-accordion) { margin-top: var(--home-block-gap); }
+.altar-site .family-sundays {
+  margin-top: var(--home-block-gap);
+  scroll-margin-top: 12px;
+}
+.altar-site .family-sundays-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+}
+.altar-site .family-sundays-heading h3 { margin: 0; }
+.altar-site .family-sundays-frequency {
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--altar-ink);
+  color: #f6f3ed;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+.altar-site .family-sundays > p { color: #4d473f; }
+.altar-site .family-sundays .program-grid { margin-top: var(--home-compact-inset); }
+.altar-site .family-activity { min-width: 0; min-height: clamp(300px, 25vw, 352px); }
+.altar-site .family-activity .program-scene { object-position: 62% center; }
+.altar-site .family-activity .program-visual::after {
+  background: linear-gradient(116deg, #f3f0eb 5%, #f3f0ebfa 46%, #f3f0ebeb 64%, #f3f0eb69 84%, #f3f0eb28 100%);
+}
+@media (max-width: 1100px) {
+  .altar-site .family-activity .program-visual::after {
+    background: linear-gradient(151deg, #f3f0eb 7%, #f3f0ebfa 61%, #f3f0ebdf 76%, #f3f0eb32 100%);
+  }
+}
+.altar-site .family-activity-copy { width: 100%; overflow-wrap: anywhere; }
+.altar-site .family-activity-copy p { color: #302c26; font-size: var(--altar-text-intro); }
+.altar-site .family-activity-actions { flex-flow: row wrap; align-items: center; gap: 8px 12px; }
+.altar-site .family-activity-actions .altar-button { font-weight: 400; }
+@media (max-width: 370px) {
+  .altar-site #main .family-activity-actions .altar-button { gap: 8px; padding-inline: 8px; }
+}
+.altar-site .family-activity-logo {
+  margin-inline-start: auto;
+  width: auto;
+  max-width: 100%;
+  height: clamp(76px, 9vw, 113px);
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px #f3f0ebd9);
+}
+.altar-site .family-sundays-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 16px;
+  color: #4d473f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.altar-site .family-sundays-footer p { margin: 0; }
+.altar-site .featured-events { margin-top: var(--home-subsection-gap); }
+.altar-site .featured-events > h3 { margin: 0 0 var(--home-heading-gap); font-size: clamp(26px, 3vw, 38px); line-height: 1.2; }
+.altar-site .branches-accordion { margin-top: var(--home-block-gap); }
 .altar-site .event-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--home-card-gap);
+  margin-top: 0;
   border: 0;
 }
 .altar-site .event-spotlight {
@@ -766,9 +864,11 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   letter-spacing: .055em;
 }
 .altar-site .event-spotlight-edition strong { color: var(--altar-ink); }
-.altar-site .event-spotlight-copy h3 {
+.altar-site .featured-events .event-description h4 {
   margin: 12px 0 8px;
   font-size: clamp(22px, 2.35vw, 31px);
+  font-weight: 400;
+  line-height: 1.25;
   text-wrap: balance;
 }
 .altar-site .event-spotlight-link {
@@ -780,6 +880,7 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   text-decoration: none;
 }
 .altar-site .event-spotlight-link::after { position: absolute; inset: 0; content: ''; }
+.altar-site .event-spotlight-link:hover { text-decoration: underline; text-underline-offset: 6px; }
 .altar-site .event-spotlight-link:focus-visible::after { outline: 2px solid var(--altar-ink); outline-offset: -4px; }
 .altar-site .event-spotlight-arrow {
   display: grid;
@@ -828,15 +929,6 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
 .altar-site .branch-details-body .branch-actions { margin-top: var(--home-compact-inset); }
 
 /* Keep children's information nearby without taking an entire screen. */
-.altar-site .family-ministries { margin-top: var(--home-card-gap); border-block: 1px solid #d9dcd5; }
-.altar-site .family-ministries > summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: var(--home-compact-inset) 0; cursor: pointer; font-size: 19px; list-style: none; }
-.altar-site .family-ministries > summary::-webkit-details-marker { display: none; }
-.altar-site .family-ministries > summary > span:last-child { font-size: 25px; line-height: 1; transition: transform .2s; }
-.altar-site .family-ministries[open] > summary > span:last-child { transform: rotate(45deg); }
-.altar-site .family-ministries-body { padding-bottom: var(--home-card-inset); }
-.altar-site .family-ministries-body .activity-grid { margin-top: 18px; }
-.altar-site .family-ministries-body > p { max-width: 70ch; color: #55514a; font-size: 15px; line-height: 1.65; }
-.altar-site .family-ministries > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .altar-site .visit-grid { gap: var(--home-block-gap); }
 .altar-site .visit-grid h2 { margin-block: 16px 20px; }
@@ -844,7 +936,6 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
 .altar-site .visit-questions .altar-accordion { padding-block: var(--home-compact-inset); }
 .altar-site .visit-questions .altar-accordion > :last-child:not(summary) { margin-bottom: 0; }
 
-.altar-site .altar-shared-footer { --altar-footer-gutter: var(--home-gutter); }
 .altar-site .altar-footer-main { gap: var(--home-block-gap); padding-bottom: var(--home-compact-inset); }
 .altar-site .altar-footer-note { padding-top: var(--home-compact-inset); }
 
@@ -862,10 +953,8 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "photo" "values";
     grid-template-rows: auto;
-    max-width: 620px;
   }
   .altar-site .identity-photo { aspect-ratio: 3 / 2; }
-  .altar-site .pastors-grid { max-width: 620px; }
   .altar-site .legacy-note {
     --legacy-photo-veil: linear-gradient(90deg, #f5f1eb, #f5f1ebf8 32%, #f5f1ebbd);
     grid-template-columns: auto minmax(0, 1fr);
@@ -880,9 +969,16 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   .altar-site .messages-series .section-heading-line { flex-direction: column; align-items: flex-start; }
   .altar-site .series-grid { grid-template-columns: minmax(0, 1fr); }
   .altar-site .series-copy .series-title { font-size: clamp(46px, 11vw, 72px); }
-  .altar-site .messages-section .series-art { max-width: 540px; margin-inline: 0 !important; }
+  .altar-site .messages-section .series-art { max-width: none; }
   .altar-site .featured-message,
-  .altar-site .featured-message:has(> .message-thumbnail[data-cms-media-removed]) { grid-template-columns: minmax(0, 1fr); }
+  .altar-site .featured-message:has(> .message-thumbnail[data-cms-media-removed]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .series-grid:has(> .resonance-parallax-frame:not([data-cms-media-removed])) + .featured-message > .message-thumbnail {
+    display: none;
+  }
+  .altar-site .featured-message-action { justify-self: stretch; justify-content: space-between; }
   .altar-site .announcement-overview:has(> .announcement-visual:not([data-cms-media-removed])) {
     padding-block-start: clamp(153px, 51vw, 280px);
   }
@@ -890,7 +986,9 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   .altar-site .announcement-visual::after { background: linear-gradient(180deg, #fbfaf800 45%, #fbfaf8 98%); }
   .altar-site .announcement-details summary { margin-inline: auto; }
   .altar-site .announcement-support { grid-template-columns: minmax(0, 1fr); }
-  .altar-site .stories-layout { grid-template-columns: minmax(0, 1fr); }
+  .altar-site .stories-layout { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .altar-site .stories-photo { grid-row: 1; aspect-ratio: 16 / 10; }
+  .altar-site:has(.stories-compose[open]:focus-within) .whatsapp-float { visibility: hidden; }
   .altar-site .identity-values-columns { grid-template-columns: minmax(0, 1fr); }
   .altar-site .identity-values-column:not(:last-child) > :is(ul, ol):last-child { border-bottom: 0; }
   .altar-site .identity-values-column :is(ul, ol) > li { min-height: 44px; }
@@ -901,7 +999,7 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
   .altar-site .mission-visual::after {
     background: linear-gradient(90deg, #252321f5, #252321cf 52%, #252321a6);
   }
-  .altar-site .stories-intro > p { font-size: 16px; }
+  .altar-site .stories-status { font-size: 16px; }
   .altar-site .branch-details-body { padding-inline-start: var(--branch-inset); }
   .altar-site .altar-footer-main { gap: var(--home-card-gap); }
   .altar-site .altar-footer-note { row-gap: 10px; }
@@ -925,10 +1023,6 @@ body:has(.hero-photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 480px) {
   .altar-site .program-visual .program-logo { top: 62px; bottom: auto; width: 78px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .altar-site .family-ministries > summary > span:last-child { transition: none; }
-}
-
 .altar-site #main :is(.altar-button, .featured-message-action, .announcement-details summary) {
   min-height: 48px;
   padding: 10px 16px;

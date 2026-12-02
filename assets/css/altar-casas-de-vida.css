@@ -4,6 +4,13 @@
     #333 url('../images/altar-mountains-mist.webp') center 65% / cover;
 }
 
+@media (width > 1024px) {
+  .casas-cover {
+    max-block-size: 643px;
+    overflow: auto;
+  }
+}
+
 .casas-cover-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);

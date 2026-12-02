@@ -1,8 +1,9 @@
 /* Identidad ALTAR 2026: fuentes y paleta del material oficial. */
 :root {
-  --font-global: 'Montserrat', Arial, sans-serif;
-  --font-alt: 'Montserrat', Arial, sans-serif;
+  --font-global: var(--altar-font-sans);
+  --font-alt: var(--altar-font-sans);
   --altar-ivory: #d8d1c8;
+  --altar-hero-ivory: #e4dacf;
   --altar-ink: #181818;
   --altar-muted: #62605d;
   --altar-wash: #f6f4f1;
@@ -12,14 +13,13 @@
 body.altar-site { font-family: var(--font-global); }
 .altar-site h1, .altar-site h2, .altar-site h3, .altar-site h4 {
   font-family: var(--font-alt);
-  font-weight: 500;
-  letter-spacing: -.04em;
+  font-weight: var(--altar-heading-weight);
+  letter-spacing: var(--altar-heading-spacing);
 }
 
 /* El mismo velo gris del fondo de video en CREE. */
 .main-one-hero {
   --altar-hero-shade: linear-gradient(90deg, #181818a7, #18181877);
-  --altar-hero-ivory: #e4dacf;
   background: #1c1c1c;
   color: #f6f3ed;
 }
@@ -45,7 +45,7 @@ body.altar-site { font-family: var(--font-global); }
 .main-hero-bottom .scroll-down-1-icon { border-color: #d8d1c880; }
 .hero-photo-reveal { border: 1px solid #d8d1c83d; box-shadow: 0 20px 65px #0004; }
 .about-copy .body-lead, .about-copy .faith-confession p {
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--altar-font-serif);
   font-weight: 400;
   letter-spacing: -.02em;
 }
@@ -197,6 +197,7 @@ body.altar-site { font-family: var(--font-global); }
   grid-template-areas: "contact";
 }
 .branch-visual {
+  --branch-visual-fade-bottom: linear-gradient(0deg, var(--branch-card-background), #f6f3ee60 23%, transparent 52%);
   position: relative;
   grid-area: visual;
   display: grid;
@@ -215,8 +216,12 @@ body.altar-site { font-family: var(--font-global); }
   height: 100%;
   object-fit: cover;
 }
-.branch-photo[src*="/sede-entorno-san-martin.webp"],
-.branch-photo[src*="/sede-entorno-reynoso.webp"] { object-position: center 70%; }
+.branch-photo[src*="/sede-san-isidro-fachada-dia.webp"],
+.branch-photo[src*="/sede-chorrillos-fachada-dia.webp"],
+.branch-photo[src*="/sede-san-martin-fachada-dia.webp"] {
+  filter: brightness(1.025) contrast(1.015) saturate(1.025);
+}
+.branch-photo[src*="/sede-entorno-san-martin.webp"] { object-position: center 70%; }
 .branch-visual::after {
   position: absolute;
   z-index: -1;
@@ -233,16 +238,17 @@ body.altar-site { font-family: var(--font-global); }
   box-shadow: 0 3px 16px #18181826;
   object-fit: contain;
 }
-.branch-photo-credits {
-  margin-top: 16px;
-  color: #5c554c;
-  font-size: 13px;
-  line-height: 1.6;
+.branch-visual:has(> .branch-photo[src*="/sede-reynoso-fachada-atardecer.webp"]) > .branch-logo,
+.branch-visual:has(> .branch-photo[src*="/sede-chorrillos-fachada-dia.webp"]) > .branch-logo,
+.branch-visual:has(> .branch-photo[src*="/sede-san-martin-fachada-dia.webp"]) > .branch-logo,
+.branch-visual:has(> .branch-photo[src*="/sede-mirones-fachada-dia.webp"]) > .branch-logo,
+.branch-visual:has(> .branch-photo[src*="/sede-san-isidro-fachada-dia.webp"]) > .branch-logo {
+  align-self: start;
+  width: clamp(70px, 30%, 146px);
 }
-.branch-photo-credits > summary { width: fit-content; padding: 4px 0; cursor: pointer; }
-.branch-photo-credits p { margin: 8px 0; }
-.branch-photo-credits ul { margin: 0; padding-inline-start: 20px; }
-.branch-photo-credits a { text-decoration: underline; text-underline-offset: 2px; }
+.branch-visual:has(> .branch-photo[src*="/sede-san-isidro-fachada-dia.webp"]) > .branch-logo {
+  margin-block-start: -4px;
+}
 .branch-contact-details {
   grid-area: contact;
   align-self: center;
@@ -259,9 +265,46 @@ body.altar-site { font-family: var(--font-global); }
 .branch-details-body .branch-actions { align-items: center; gap: 12px 18px; margin-top: 24px; }
 .branch-accordion summary { font-size: clamp(21px, 2.4vw, 31px); }
 .event-description h3 a { text-underline-offset: 6px; }
+@media (min-width: 1025px) {
+  .branch-visual:has(> .branch-photo:not([data-cms-media-removed])) {
+    align-self: center;
+    inline-size: 100%;
+    block-size: 258.8px;
+  }
+  .branch-visual:has(> .branch-photo[src*="/sede-san-isidro-fachada-dia.webp"]) > .branch-logo {
+    max-inline-size: 114px;
+  }
+  .branch-photo[src*="/sede-chorrillos-fachada-dia.webp"] { object-position: center 47%; }
+  .branch-contact-details { padding-block: clamp(20px, 3vw, 32px); }
+  .branch-contact-details:has(> .branch-badge) { padding-block: 16px; }
+}
 @media (max-width: 1024px) {
   .main-one-hero .hs-title-1 { font-size: 45px; }
   .branch-info-grid { grid-template-columns: 1fr; gap: 24px; }
+  .branch-visual:has(> .branch-photo[src*="/sede-san-isidro-fachada-dia.webp"]) {
+    align-self: stretch;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1200 / 688;
+  }
+  .branch-visual:has(> .branch-photo[src*="/sede-chorrillos-fachada-dia.webp"]) {
+    align-self: stretch;
+    width: 100%;
+    aspect-ratio: 7 / 5;
+  }
+  .branch-visual:has(> .branch-photo[src*="/sede-reynoso-fachada-atardecer.webp"]) {
+    align-self: stretch;
+    aspect-ratio: 19 / 10;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .branch-card:has(> .branch-visual > .branch-photo[src*="/sede-san-isidro-fachada-dia.webp"]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "visual" "contact";
+  }
+  .branch-visual:has(> .branch-photo[src*="/sede-san-isidro-fachada-dia.webp"])::after {
+    background: var(--branch-visual-fade-bottom);
+  }
 }
 @media (max-width: 767px) {
   .main-one-hero::after {
@@ -276,8 +319,21 @@ body.altar-site { font-family: var(--font-global); }
   .branch-details-body { padding: 12px 20px 28px; }
   .branch-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "visual" "contact"; }
   .branch-visual { min-height: clamp(168px, 47vw, 252px); place-items: start end; }
+  .branch-visual:has(> .branch-photo[src*="/sede-san-martin-fachada.webp"]) > .branch-logo {
+    width: min(136px, calc(40vw - 25px));
+  }
+  .branch-visual:has(> .branch-photo[src*="/sede-mirones-fachada.webp"]) > .branch-logo {
+    width: min(136px, calc(40vw - 31px));
+  }
+  .branch-photo[src*="/sede-mirones-fachada-dia.webp"] { object-position: center 57%; }
   .branch-visual::after {
-    background: linear-gradient(0deg, var(--branch-card-background), #f6f3ee60 23%, transparent 52%);
+    background: var(--branch-visual-fade-bottom);
   }
   .branch-service-times { font-size: 22px; }
+}
+@media (max-width: 480px) {
+  .branch-visual:has(> .branch-photo[src*="/sede-san-isidro-fachada-dia.webp"]) > .branch-logo {
+    margin-block-start: -6px;
+    width: clamp(62px, 20vw, 88px);
+  }
 }

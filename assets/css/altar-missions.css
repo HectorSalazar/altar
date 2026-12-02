@@ -12,6 +12,14 @@
   padding-block: clamp(56px, 7vw, 106px);
 }
 
+@media (width > 1024px) {
+  .mission-cover {
+    max-block-size: 643px;
+    overflow: auto;
+  }
+  .mission-cover-inner { padding-block: clamp(56px, 7vw, 98px); }
+}
+
 .mission-eyebrow {
   display: block;
   font-size: .75rem;

@@ -3,64 +3,24 @@
 
   const trigger = document.querySelector('[data-family-video]');
   const dialog = document.getElementById('family-video-dialog');
-  if (!trigger || !dialog?.showModal) return;
+  if (!trigger) return;
+  if (!dialog?.showModal) {
+    trigger.removeAttribute('data-altar-opening-pending');
+    return;
+  }
 
   const youtube = document.querySelector('[data-family-youtube]');
-  const thumbnail = trigger.querySelector('img');
-  const intro = trigger.querySelector('[data-family-intro]');
+  const opening = window.ALTAR_VIDEO_OPENING?.(trigger);
+  const finishIntro = opening?.finish ?? (() => trigger.removeAttribute('data-altar-opening-pending'));
   const play = trigger.querySelector('.family-video-play');
   const player = dialog.querySelector('[data-family-player]');
   const status = dialog.querySelector('[data-family-status]');
   const external = dialog.querySelector('[data-family-external]');
   const defaultVideo = trigger.href;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let introObserver;
-  let introFinished = false;
-  let introLoadTimer;
-
-  function finishIntro() {
-    if (!intro || introFinished) return;
-    introFinished = true;
-    introObserver?.disconnect();
-    window.clearTimeout(introLoadTimer);
-    trigger.removeAttribute('data-family-intro-pending');
-    trigger.removeAttribute('data-family-intro-playing');
-    if (intro.hasAttribute('src')) {
-      intro.pause();
-      intro.removeAttribute('src');
-      intro.load();
-    }
-  }
-
-  function observeIntro() {
-    if (!intro || introFinished || reducedMotion.matches || !('IntersectionObserver' in window)) return;
-    trigger.setAttribute('data-family-intro-pending', '');
-    intro.addEventListener('playing', () => {
-      if (introFinished) return;
-      window.clearTimeout(introLoadTimer);
-      trigger.removeAttribute('data-family-intro-pending');
-      trigger.setAttribute('data-family-intro-playing', '');
-    });
-    intro.addEventListener('ended', finishIntro, { once: true });
-    intro.addEventListener('error', finishIntro, { once: true });
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) finishIntro();
-    });
-    introObserver = new IntersectionObserver(entries => {
-      const entry = entries.at(-1);
-      if (introFinished) return;
-      if (intro.hasAttribute('src')) {
-        if (!entry.isIntersecting) finishIntro();
-        return;
-      }
-      if (entry.intersectionRatio < .5 || document.hidden) return;
-      intro.muted = true;
-      intro.src = intro.dataset.familyIntro;
-      introLoadTimer = window.setTimeout(finishIntro, 4000);
-      intro.play().catch(finishIntro);
-    }, { threshold: [0, .5] });
-    introObserver.observe(trigger);
-  }
+  const oldCoverImages = new Set([
+    'assets/images/altar-intro-final.webp',
+    'assets/images/altar-presentation-poster.webp'
+  ].map(path => new URL(path, document.baseURI).href));
 
   function youtubeId(value) {
     if (!value) return null;
@@ -92,34 +52,53 @@
     return url.protocol === 'https:' && /\.(?:mp4|webm)$/i.test(url.pathname) ? url.href : defaultVideo;
   }
 
-  const sources = Promise.resolve(window.ALTAR_CMS?.ready).then(() => {
+  function prepareSources(fields, preview = false) {
     const id = youtubeId(youtube?.getAttribute('href'));
-    const src = videoSource();
-    const poster = thumbnail.getAttribute('src');
+    const configuredSource = videoSource();
+    const src = preview && configuredSource && new URL(configuredSource).origin !== location.origin ? null : configuredSource;
+    const image = window.ALTAR_CMS?.publicUrl(fields?.['sobre-nosotros.imagen']);
+    const poster = image && !oldCoverImages.has(image) ? image : null;
     if (id && !src) trigger.href = `https://www.youtube.com/watch?v=${id}`;
-    if (!id && !src) {
+    if (preview) {
+      if (src) {
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-controls', dialog.id);
+      } else {
+        trigger.removeAttribute('aria-haspopup');
+        trigger.removeAttribute('aria-controls');
+      }
+      play.hidden = !id && !src;
+      finishIntro();
+      trigger.removeAttribute('data-altar-opening-pending');
+    } else if (!id && !src) {
       trigger.removeAttribute('aria-haspopup');
       trigger.removeAttribute('aria-controls');
       play.hidden = true;
-      if (!poster) trigger.closest('figure').setAttribute('data-cms-media-removed', '');
+      finishIntro();
+    } else if (opening) {
+      opening.observe();
     } else {
-      if (!poster) trigger.setAttribute('data-family-no-poster', '');
-      observeIntro();
+      finishIntro();
     }
     return { id, src, poster };
+  }
+  let sources = Promise.resolve(window.ALTAR_CMS?.ready).then(fields => prepareSources(fields, window.ALTAR_CMS?.preview));
+  document.addEventListener('altar:cms-preview-update', event => {
+    sources = Promise.resolve(prepareSources(event.detail.fields, true));
   });
 
   async function openVideo(event) {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
+    const preview = window.ALTAR_CMS?.preview;
+    if ((event.defaultPrevented && !preview) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
     event.preventDefault();
     finishIntro();
     const { id, src, poster } = await sources;
-    if ((!id && !src) || dialog.open) return;
+    if ((!src && (!id || preview)) || dialog.open) return;
     status.hidden = true;
     external.hidden = true;
     dialog.showModal();
 
-    if (id) {
+    if (id && !preview) {
       const frame = document.createElement('iframe');
       frame.title = 'Video de presentación de ALTAR en YouTube';
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -142,6 +121,7 @@
     video.play().catch(() => {});
   }
 
+  trigger.addEventListener('focus', finishIntro, { once: true });
   trigger.addEventListener('click', openVideo);
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();

@@ -1,13 +1,14 @@
-#bienvenido { background: #eee7dc; }
+#bienvenido { background: var(--altar-wash); }
 
 .visitor-registration {
-  --registration-ink: #26231e;
-  --registration-muted: #5c554b;
-  --registration-line: #d6cec2;
+  --registration-ink: var(--altar-ink);
+  --registration-muted: #5a5148;
+  --registration-line: var(--altar-line);
+  --registration-inset: clamp(22px, 3.6vw, 46px);
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  width: min(100%, 1180px);
-  margin: 0 auto;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  grid-template-areas: "welcome contact" "questions contact";
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   border: 1px solid var(--registration-line);
   border-radius: 6px;
@@ -15,12 +16,42 @@
   color: var(--registration-ink);
 }
 
-.visitor-registration-photo {
-  position: relative;
-  min-height: 0;
-  background: #38312e;
+.visitor-registration:has(> .visitor-registration-welcome[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "contact";
+  grid-template-rows: auto;
 }
 
+.visitor-registration-welcome {
+  grid-area: welcome;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: clamp(275px, 30vw, 352px);
+  padding: 25px var(--registration-inset) 30px;
+  background: #25211e;
+  color: #f7f3ed;
+}
+
+.visitor-registration-welcome .eyebrow { color: var(--altar-hero-ivory); letter-spacing: .12em; }
+.visitor-registration-welcome h2 {
+  margin: 14px 0 16px;
+  color: inherit;
+  font-size: clamp(31px, 3.55vw, 48px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.visitor-registration-welcome > p { max-width: 34ch; margin: 0; color: #eee7de; font-size: 16px; line-height: 1.65; }
+
+.visitor-registration-photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.visitor-registration-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #25211e0d 0%, #25211e75 34%, #25211eea 65%, #25211e 100%), linear-gradient(90deg, #25211e83, #25211e14);
+  content: '';
+}
 .visitor-registration-photo img {
   position: absolute;
   inset: 0;
@@ -28,25 +59,42 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 42% 32%;
+  object-position: 50% 39%;
 }
+
+.visitor-registration .visit-questions {
+  grid-area: questions;
+  padding: 0 var(--registration-inset) clamp(22px, 3.4vw, 38px);
+  background: #25211e;
+  color: #f7f3ed;
+}
+.visitor-registration .visit-questions .altar-accordion { padding: 0; border-color: #d8d1c847; }
+.visitor-registration .visit-questions summary { min-height: 46px; padding: 9px 0; font-size: 14px; }
+.visitor-registration .visit-questions .altar-accordion p { margin: 0 0 14px; color: #e4dacf; font-size: 14px; }
+.visitor-registration .visit-questions a { color: #f7f3ed; border-bottom-color: #a99a89; }
+.visitor-registration .visit-questions :is(summary, a):focus-visible { outline: 2px solid var(--altar-hero-ivory); outline-offset: 3px; }
 
 .visitor-registration-body {
+  grid-area: contact;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-width: 0;
-  padding: clamp(24px, 3.5vw, 48px);
+  padding: var(--registration-inset);
 }
 
-.visitor-registration-heading { margin-bottom: var(--home-compact-inset, 24px); }
+.visitor-registration-heading { margin-bottom: clamp(16px, 2vw, 24px); }
 
 .visitor-registration-heading h2 {
-  margin: 0 0 8px;
-  font-size: clamp(33px, 3.45vw, 53px);
+  margin: 0;
+  font-size: clamp(33px, 3.4vw, 48px);
   line-height: 1.08;
   overflow-wrap: anywhere;
 }
 
 .visitor-registration-heading p {
-  margin: 0;
+  max-width: 53ch;
+  margin: 10px 0 0;
   color: var(--registration-muted);
   font-size: 14px;
 }
@@ -103,25 +151,27 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 46px;
+  min-height: 44px;
   margin: 0;
-  padding: 10px 11px;
-  border: 1px solid #bcb3a6;
-  border-radius: 4px;
-  background: #fff;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px solid #9c9386;
+  border-radius: 4px 4px 0 0;
+  background: var(--altar-wash);
   color: var(--registration-ink);
   font: inherit;
   font-size: 16px;
   line-height: 1.4;
 }
 
-.visitor-field input:disabled { background: #f1eee8; }
+.visitor-field input:disabled { opacity: .75; }
 .visitor-field input[aria-invalid="true"] { border-color: #a72f29; }
 
 .visitor-registration :is(input, button, a):focus-visible {
   outline: 2px solid #695238;
   outline-offset: 3px;
 }
+.visitor-field input:focus-visible { background: #eee8df; }
 
 .visitor-choice-group {
   min-width: 0;
@@ -131,7 +181,7 @@
 }
 
 .visitor-choice-group legend { float: none; margin-bottom: 7px; }
-.visitor-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.visitor-choices { display: flex; flex-wrap: wrap; gap: 4px 8px; }
 
 .visitor-choices label {
   display: inline-flex;
@@ -139,8 +189,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  padding: 5px 9px;
-  border: 1px solid var(--registration-line);
+  padding: 4px 6px;
   border-radius: 4px;
   color: var(--registration-ink);
   font-size: 13px;
@@ -148,10 +197,7 @@
   cursor: pointer;
 }
 
-.visitor-choices label:has(:checked) {
-  border-color: #796446;
-  background: #f1eadf;
-}
+.visitor-choices label:has(:checked) { background: #efe9e0; }
 
 .visitor-registration :is([type="radio"], [type="checkbox"]) {
   flex: 0 0 auto;
@@ -198,6 +244,22 @@
   cursor: default;
 }
 
+.visitor-contact-actions { margin-top: 13px; }
+.visitor-registration .visitor-whatsapp {
+  max-width: 100%;
+  border-color: #b1a89c;
+  color: var(--registration-ink);
+  font-size: 14px;
+  white-space: normal;
+}
+.visitor-registration .visitor-whatsapp:hover { background: var(--altar-wash); }
+.visitor-registration-body:has(.visitor-form[hidden]) .visitor-whatsapp {
+  border-color: transparent;
+  background: var(--registration-ink);
+  color: #fff;
+}
+.visitor-registration-body:has(.visitor-form[hidden]) .visitor-whatsapp:hover { background: #3b3530; }
+
 .visitor-form-status,
 .visitor-form-error,
 .visitor-unavailable {
@@ -210,8 +272,7 @@
 .visitor-form-status:empty { display: none; }
 
 .visitor-form-status.visitor-success,
-.visitor-form-error,
-.visitor-unavailable {
+.visitor-form-error {
   padding: 12px 15px;
   border: 1px solid var(--registration-line);
   border-radius: 4px;
@@ -232,14 +293,8 @@
 }
 
 .visitor-unavailable p { margin: 0; }
-
-.visitor-notice-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin-top: 6px;
-}
+.visitor-unavailable { max-width: 43ch; margin-bottom: 0; font-size: 16px; line-height: 1.65; }
+.visitor-retry { margin-top: 8px; }
 
 .visitor-registration .text-link {
   min-height: 34px;
@@ -252,18 +307,23 @@
 
 .visitor-restart { margin-top: 12px; }
 
-@media (max-width: 980px) {
-  .visitor-registration { grid-template-columns: minmax(0, 1fr); max-width: 710px; }
-  .visitor-registration-photo { min-height: clamp(120px, 23vw, 205px); }
-  .visitor-registration-photo img { object-position: 50% 26%; }
+@media (max-width: 900px) {
+  .visitor-registration {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "welcome" "contact" "questions";
+    grid-template-rows: auto;
+  }
+  .visitor-registration-welcome { min-height: clamp(245px, 44vw, 345px); }
+  .visitor-registration-photo img { object-position: 50% 34%; }
+  .visitor-registration .visit-questions { padding-top: 18px; }
 }
 
 @media (max-width: 620px) {
-  .visitor-registration-body { padding: clamp(15px, 4vw, 24px); }
+  .visitor-registration { --registration-inset: clamp(18px, 4.5vw, 26px); }
   .visitor-contact-fields, .visitor-family-fields { gap: 13px; }
   .visitor-contact-fields > .visitor-field { grid-column: 1 / -1; }
   .visitor-contact-fields > .visitor-age { grid-column: span 4; }
   .visitor-contact-fields > .visitor-birth { grid-column: span 8; }
   .visitor-family-fields { grid-template-columns: minmax(0, 1fr); }
-  .visitor-form-footer .altar-button { width: 100%; }
+  .visitor-form-footer .altar-button, .visitor-registration .visitor-whatsapp { width: 100%; }
 }

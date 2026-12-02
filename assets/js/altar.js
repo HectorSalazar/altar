@@ -57,10 +57,9 @@
     dialog.showModal();
     document.body.classList.add('has-modal');
   }
-  document.querySelectorAll('[data-program]').forEach(button => button.addEventListener('click', () => {
-    const id = button.dataset.program;
+  function renderProgram(id) {
     const original = content.programs[id];
-    if (!original) return;
+    if (!original) return false;
     const field = name => programFields[`dialogo-${id}.${name}`];
     const lines = (name, fallback) => typeof field(name) === 'string' ? field(name).split(/\r?\n/).map(line => line.trim()).filter(Boolean) : fallback;
     const publicManual = id === 'discipulado' ? programFields['formacion.destino-del-enlace'] : undefined;
@@ -84,6 +83,7 @@
     programTestimonials.hidden = id !== 'carisma' || !programTestimonials.querySelector('.program-testimonials-list > *');
     syncClassroomLink();
     const body = document.getElementById('program-dialog-body');
+    const syllabusOpen = body.querySelector('.program-syllabus')?.open;
     body.replaceChildren();
     program.paragraphs.forEach(text => { const p = document.createElement('p'); p.textContent = text; body.append(p); });
     if (program.items) {
@@ -92,6 +92,7 @@
       if (program.ordered) {
         const topics = document.createElement('details');
         topics.className = 'program-syllabus';
+        if (window.ALTAR_CMS?.preview && syllabusOpen) topics.open = true;
         const summary = document.createElement('summary');
         summary.textContent = `Conoce los ${program.items.length} temas`;
         topics.append(summary, list);
@@ -108,8 +109,26 @@
       download.textContent = 'Descargar manual · PDF ↓';
       body.append(download);
     }
-    openDialog(programDialog, button);
+    return true;
+  }
+  document.querySelectorAll('[data-program]').forEach(button => button.addEventListener('click', () => {
+    if (renderProgram(button.dataset.program)) openDialog(programDialog, button);
   }));
+  let previewProgramSection;
+  document.addEventListener('altar:cms-preview-update', event => {
+    const { fields, selector } = event.detail;
+    programFields = fields;
+    if (selector !== previewProgramSection) {
+      previewProgramSection = selector;
+      const button = selector?.startsWith('#crecer [data-program=') ? document.querySelector(selector) : null;
+      if (button && !button.closest('[hidden]') && !programDialog.open) {
+        requestAnimationFrame(() => {
+          if (previewProgramSection === selector && !programDialog.open) button.click();
+        });
+      }
+    }
+    if (programDialog.open) renderProgram(programDialog.dataset.activeProgram);
+  });
   document.querySelectorAll('.altar-dialog').forEach(dialog => {
     dialog.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {

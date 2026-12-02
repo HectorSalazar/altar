@@ -74,6 +74,60 @@
   letter-spacing: .12em;
   text-indent: .12em;
 }
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (mask-image: linear-gradient(#000, #0009)) and (clip-path: polygon(0 0, 100% 0, 100% 100%)) {
+    .altar-navbar-title[data-wordmark] {
+      --altar-wordmark-reflection: #0003;
+      position: relative;
+    }
+
+    .main-nav.small-height .altar-navbar-title[data-wordmark] {
+      --altar-wordmark-reflection: #0009;
+    }
+
+    .altar-navbar-title[data-wordmark] > span {
+      animation: altar-wordmark-base 2.1s .45s both;
+    }
+
+    .altar-navbar-title[data-wordmark]::after {
+      content: attr(data-wordmark);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mask: linear-gradient(112deg, #000 35%, var(--altar-wordmark-reflection) 48%, #000 59%)
+        0 0 / 280% 100% no-repeat;
+      animation: altar-wordmark-liquid 2.1s linear .45s both;
+    }
+  }
+}
+
+@keyframes altar-wordmark-base {
+  0%, 80% { opacity: .72; }
+  92%, 100% { opacity: 1; }
+}
+
+@keyframes altar-wordmark-liquid {
+  0% {
+    mask-position: 100% 0;
+    clip-path: polygon(0 0, 0 0, 0 17%, 0 33%, 0 50%, 0 67%, 0 83%, 0 100%, 0 100%);
+  }
+  30% {
+    clip-path: polygon(0 0, 25% 0, 30% 17%, 29% 33%, 24% 50%, 22% 67%, 26% 83%, 33% 100%, 0 100%);
+  }
+  57% {
+    clip-path: polygon(0 0, 67% 0, 64% 17%, 64% 33%, 70% 50%, 74% 67%, 70% 83%, 65% 100%, 0 100%);
+  }
+  80%, 100% {
+    clip-path: polygon(0 0, 105% 0, 105% 17%, 105% 33%, 105% 50%, 105% 67%, 105% 83%, 105% 100%, 0 100%);
+  }
+  0%, 92% { opacity: 1; }
+  100% {
+    mask-position: 0 0;
+    opacity: 0;
+  }
+}
+
 .altar-navbar-tagline {
   display: block;
   font-size: 11px;

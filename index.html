@@ -53,22 +53,23 @@
   <link rel="stylesheet" href="assets/vendor/resonance/css/demo-main/demo-main.css">
   <link rel="stylesheet" href="assets/fonts/altar-brand.css">
   <link rel="stylesheet" href="assets/css/altar.css">
-  <link rel="stylesheet" href="assets/css/altar-main.css">
-  <link rel="stylesheet" href="assets/css/altar-identity.css?v=sedes-logos-grandes">
-  <link rel="stylesheet" href="assets/css/altar-family-video.css?v=intro-mensaje">
+  <link rel="stylesheet" href="assets/css/altar-main.css?v=margenes-portada">
+  <link rel="stylesheet" href="assets/css/altar-identity.css?v=sedes-mirones-foto">
+  <link rel="stylesheet" href="assets/css/altar-family-video.css?v=intro-compartido">
   <link rel="stylesheet" href="assets/css/altar-navbar.css">
   <link rel="stylesheet" href="assets/css/altar-verse.css">
-  <noscript><style>.wow,.wow-menubar,.wow-p,.word,.char{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}</style></noscript>
+  <noscript><style>.wow,.wow-menubar,.wow-p,.word,.char{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}.family-video-trigger::after{display:none}</style></noscript>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Church","name":"ALTAR Comunidad Cristiana","description":"Comunidad cristiana. Encuentro, Rendición y Envío.","address":{"@type":"PostalAddress","streetAddress":"Calle Roma 221","addressLocality":"San Isidro","addressRegion":"Lima","addressCountry":"PE"},"sameAs":["https://www.youtube.com/@AltarComunidadCristiana","https://www.facebook.com/AltarComunidadCristiana","https://www.instagram.com/cc.altar/"]}
   </script>
-  <script src="assets/js/cms.js?v=registro-visible" data-page="home" defer></script>
-  <script src="assets/js/altar-family-video.js?v=intro-mensaje" defer></script>
-  <script src="assets/js/hero-carousel.js" defer></script>
+  <script src="assets/js/cms.js?v=editor-preview-navigation" data-page="home" defer></script>
+  <script src="assets/js/altar-video-opening.js" defer></script>
+  <script src="assets/js/altar-family-video.js?v=editor-preview" defer></script>
+  <script src="assets/js/hero-carousel.js?v=editor-preview" defer></script>
   <link rel="stylesheet" href="assets/css/altar-footer.css">
-  <link rel="stylesheet" href="assets/css/altar-home-revision.css?v=franja-inicio">
-  <link rel="stylesheet" href="assets/css/visitor-registration.css?v=registro-visible">
-  <script src="assets/js/visitor-registration.js?v=registro-pages" defer></script>
+  <link rel="stylesheet" href="assets/css/altar-home-revision.css?v=domingos-formacion">
+  <link rel="stylesheet" href="assets/css/visitor-registration.css?v=bienvenida-contacto">
+  <script src="assets/js/visitor-registration.js?v=bienvenida-contacto" defer></script>
 </head>
 <body class="altar-site appear-animate">
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -84,7 +85,7 @@
                   <img class="altar-brand-dark" src="assets/images/altar-isotype-black.png" width="200" height="169" alt="">
                 </span>
                 <span class="altar-navbar-copy">
-                  <span class="altar-navbar-title">ALTAR</span>
+                  <span class="altar-navbar-title" data-wordmark="ALTAR"><span>ALTAR</span></span>
                   <span class="altar-navbar-tagline">Comunidad Cristiana</span>
                 </span>
               </span>
@@ -123,7 +124,7 @@
                 <p class="section-descr" data-hero-reveal data-cms-text="portada.parrafo-2" data-cms-font-size="estilo-portada.descripcion-tamano" data-cms-color="estilo-portada.descripcion-color">Juntos en su presencia, juntos en su propósito.</p>
                 <div class="main-hero-actions local-scroll" data-hero-reveal>
                   <a href="#sedes" class="btn btn-mod btn-large btn-round btn-hover-anim"><span data-cms-text="portada.texto-2" data-cms-font-size="estilo-portada.boton-tamano" data-cms-color="estilo-portada.boton-color">Encuentra tu sede <i class="mi-arrow-right" aria-hidden="true"></i></span></a>
-                  <a href="#bienvenido" class="main-hero-story link-hover-anim underline" data-link-animate="y" data-cms-text="registro.texto-acceso" data-cms-font-size="estilo-portada.enlace-tamano" data-cms-color="estilo-portada.enlace-color">Quiero registrarme <i class="mi-arrow-right" aria-hidden="true"></i></a>
+                  <a href="#bienvenido" class="main-hero-story link-hover-anim underline" data-link-animate="y" data-cms-text="registro.texto-acceso" data-cms-font-size="estilo-portada.enlace-tamano" data-cms-color="estilo-portada.enlace-color">Quiero ser parte de Altar <i class="mi-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="main-hero-signature" data-hero-reveal><span class="tiny-cross" aria-hidden="true">✦</span><span data-cms-text="portada.texto-3" data-cms-font-size="estilo-portada.lema-tamano" data-cms-color="estilo-portada.lema-color">Cristo es nuestro altar.</span></div>
               </div>
@@ -153,9 +154,9 @@
       </section>
 
       <nav class="welcome-strip" data-cms-visible="visibilidad.horarios" aria-label="Reuniones y comunidad">
-        <a href="#sedes"><span class="strip-label" data-cms-text="horarios-destacados.texto">Nos vemos el domingo</span><strong data-cms-text="horarios-destacados.texto-destacado">Cinco sedes. Una sola familia.</strong></a>
-        <a href="https://www.youtube.com/watch?v=7NZe6wNRMvo" target="_blank" rel="noopener noreferrer" data-cms-href="horarios-destacados.enlace-mensaje"><span class="strip-label" data-cms-text="horarios-destacados.texto-2">Serie actual · Guiados</span><strong data-cms-text="horarios-destacados.texto-destacado-2">Escucha la última enseñanza ↗</strong></a>
-        <a href="#casas-de-vida"><span class="strip-label" data-cms-text="horarios-destacados.texto-3">También entre semana</span><strong data-cms-text="horarios-destacados.texto-destacado-3">Casas de vida&nbsp;<span class="arrow-icon" aria-hidden="true">↗</span></strong></a>
+        <a href="#sedes"><span class="strip-label" data-cms-text="horarios-destacados.texto">Nos vemos el domingo</span><strong data-cms-text="horarios-destacados.texto-destacado">Visítanos en una de nuestras sedes&nbsp;<span class="arrow-icon" aria-hidden="true">↗</span></strong></a>
+        <a href="https://www.youtube.com/watch?v=7NZe6wNRMvo" target="_blank" rel="noopener noreferrer" data-cms-href="horarios-destacados.enlace-mensaje"><span class="strip-label" data-cms-text="horarios-destacados.texto-2">Serie actual · Guiados</span><strong data-cms-text="horarios-destacados.texto-destacado-2">Una enseñanza para acompañarte ↗</strong></a>
+        <a href="#casas-de-vida"><span class="strip-label" data-cms-text="horarios-destacados.texto-3">También entre semana</span><strong data-cms-text="horarios-destacados.texto-destacado-3">Te invitamos a una Casa de Vida&nbsp;<span class="arrow-icon" aria-hidden="true">↗</span></strong></a>
       </nav>
 
       <section class="page-section altar-section about-section" id="nosotros" data-cms-visible="visibilidad.nosotros" aria-labelledby="about-title">
@@ -164,15 +165,22 @@
           <h2 class="about-statement wow linesAnimIn" id="about-title" data-splitting="lines" data-cms-text="sobre-nosotros.titulo" data-cms-combined="sobre-nosotros.titulo-completo" data-cms-combined-emphasis="statement" data-cms-format="inline">Somos una iglesia <span class="statement-emphasis" data-cms-text="sobre-nosotros.texto-3" data-cms-format="inline">que avanza.</span></h2>
           <div class="about-presentation">
             <figure class="community-frame">
-              <a class="family-video-trigger image-reveal-frame" href="assets/videos/altar-familia.webm" data-family-video data-cms-href="sobre-nosotros.video" data-cms-clear-href aria-haspopup="dialog" aria-controls="family-video-dialog" aria-labelledby="family-video-action" aria-describedby="family-video-headline">
-                <img src="assets/images/altar-intro-final.webp" width="960" height="540" alt="ALTAR Comunidad Cristiana. Reproducir el video de presentación" loading="lazy" decoding="async" data-cms-src="sobre-nosotros.imagen" data-cms-alt="sobre-nosotros.texto-alternativo">
-                <video class="family-video-intro" data-family-intro="assets/videos/altar-presentacion-intro.mp4" preload="none" muted playsinline aria-hidden="true"></video>
-                <span class="family-video-play">
-                  <span class="family-video-headline" id="family-video-headline" data-cms-text="sobre-nosotros.texto-video">Un mensaje de nuestros pastores</span>
-                  <span class="family-video-action">
-                    <span class="family-video-icon" aria-hidden="true"></span>
-                    <span id="family-video-action" data-cms-text="sobre-nosotros.accion-video">Ver el mensaje</span>
+              <a class="family-video-trigger" href="assets/videos/altar-familia.webm" data-family-video data-altar-opening-pending data-cms-href="sobre-nosotros.video" data-cms-clear-href aria-haspopup="dialog" aria-controls="family-video-dialog" aria-labelledby="family-video-action">
+                <span class="family-video-cover">
+                  <span class="family-video-brand">
+                    <img class="family-video-isotype" src="assets/images/altar-isotype-white.png" width="200" height="169" alt="" loading="lazy" decoding="async">
+                    <span class="family-video-wordmark">ALTAR</span>
+                    <span class="family-video-community">Comunidad Cristiana</span>
                   </span>
+                  <span class="family-video-motto">
+                    <span>Juntos en su presencia</span>
+                    <span>Juntos en su propósito</span>
+                  </span>
+                </span>
+                <video class="family-video-intro" data-altar-opening-src="assets/videos/altar-presentacion-intro.mp4" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+                <span class="family-video-play">
+                  <span class="family-video-icon" aria-hidden="true"></span>
+                  <span id="family-video-action" data-cms-text="sobre-nosotros.texto-video">Un mensaje de nuestros pastores</span>
                 </span>
               </a>
               <a data-family-youtube data-cms-href="sobre-nosotros.video-youtube" hidden></a>
@@ -435,8 +443,27 @@
 
       <section class="page-section altar-section stories-section" id="historias" data-cms-visible="visibilidad.historias" aria-labelledby="stories-title">
         <div class="altar-container stories-layout">
-          <div class="stories-intro"><span class="eyebrow" data-cms-text="historias.etiqueta">Nuestra comunidad</span><h2 class="display-title" id="stories-title" data-cms-text="historias.titulo">Historias que bendicen</h2><p data-cms-text="historias.descripcion">Conoce las iniciativas en las que compartimos la fe y acompañamos a otros.</p><a class="text-link" href="https://wa.me/51904803980?text=Hola%2C%20quisiera%20compartir%20mi%20testimonio." target="_blank" rel="noopener noreferrer" data-cms-href="historias.enlace-contacto" data-cms-text="historias.contacto">Comparte tu historia <span aria-hidden="true">↗</span></a></div>
-          <div class="stories-content"><div class="stories-testimonials" data-cms-testimonials="historias" hidden></div><nav class="stories-links" aria-label="Historias de nuestra comunidad"><a href="comparte/#testimonios" target="_blank" rel="noopener noreferrer"><span>Comparte</span><span aria-hidden="true">↗</span></a><a href="viajes-misioneros/#testimonios" target="_blank" rel="noopener noreferrer"><span>Viajes misioneros</span><span aria-hidden="true">↗</span></a><a href="cree/#testimonios" target="_blank" rel="noopener noreferrer"><span>CREE</span><span aria-hidden="true">↗</span></a></nav></div>
+          <div class="stories-intro">
+            <span class="eyebrow" data-cms-text="historias.etiqueta">Nuestra comunidad</span>
+            <h2 class="display-title" id="stories-title" data-cms-text="historias.titulo">Historias que bendicen</h2>
+            <div class="stories-content" data-community-testimonials>
+              <p class="stories-status" data-cms-text="historias.descripcion">Comparte lo que Dios ha hecho en tu vida. Tu historia puede alentar a alguien más.</p>
+              <div class="stories-testimonials" hidden></div>
+            </div>
+            <details class="stories-compose">
+              <summary class="altar-button button-light"><span data-cms-text="historias.contacto">Escribe tu testimonio</span><span aria-hidden="true">↓</span></summary>
+              <form class="stories-form" action="https://wa.me/51904803980" method="get" target="_blank" rel="noopener noreferrer">
+                <label for="stories-message">Tu testimonio</label>
+                <textarea id="stories-message" name="text" rows="5" maxlength="1200" required aria-describedby="stories-message-help"></textarea>
+                <p id="stories-message-help">WhatsApp se abrirá con tu mensaje listo para enviar.</p>
+                <button type="submit" class="altar-button button-light">Continuar a WhatsApp <span aria-hidden="true">↗</span></button>
+              </form>
+            </details>
+            <a class="stories-whatsapp" href="https://wa.me/51904803980?text=Hola%2C%20quisiera%20compartir%20mi%20testimonio." target="_blank" rel="noopener noreferrer">WhatsApp de Altar <span>904 803 980</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="stories-photo">
+            <img src="assets/images/altar-community-praise.webp" width="2200" height="1210" alt="La congregación de Altar en un tiempo de alabanza" loading="lazy" decoding="async">
+          </div>
         </div>
       </section>
 
@@ -444,43 +471,87 @@
         <div class="altar-container">
           <div class="section-heading-line"><span class="eyebrow" data-cms-text="agenda.texto">05 / Nuestra agenda</span><a class="text-link" href="https://www.instagram.com/cc.altar/" target="_blank" rel="noopener noreferrer" data-btn-animate="y" data-cms-href="agenda.destino-del-enlace" data-cms-text="agenda.texto-del-enlace">Novedades en Instagram <span class="arrow-icon" aria-hidden="true">↗</span></a></div>
           <h2 class="display-title wow linesAnimIn" data-splitting="lines" id="events-title" data-cms-text="agenda.titulo agenda.titulo-2" data-cms-combined="agenda.titulo-completo">Momentos que<br>nos reúnen.</h2>
-          <div class="event-list">
-            <article class="event-spotlight event-spotlight--yelp wow fadeInUp" aria-labelledby="agenda-yelp-title">
-              <div class="event-spotlight-visual" data-cms-media-container>
-                <img src="assets/images/agenda-yelp-logo.webp" width="540" height="473" alt="" loading="lazy" decoding="async" data-cms-src="agenda.logo-yelp" data-cms-alt="agenda.logo-yelp-alt">
-              </div>
-              <div class="event-description event-spotlight-copy">
-                <div class="event-spotlight-meta">
-                  <span class="pill" data-cms-text="agenda.texto-3">Fecha por anunciar</span>
-                  <span class="event-spotlight-edition"><span data-cms-text="agenda.texto-2">PRÓXIMA</span> <strong data-cms-text="agenda.texto-destacado">YELP</strong></span>
+          <section class="family-sundays" id="domingos-en-familia" data-cms-visible="visibilidad.domingos-en-familia" aria-labelledby="family-sundays-title">
+            <div class="family-sundays-heading">
+              <h3 id="family-sundays-title" data-cms-text="sedes.subtitulo-11">Domingos en familia</h3>
+              <p class="family-sundays-frequency" data-cms-text="agenda.frecuencia-domingos">Todos los domingos</p>
+            </div>
+            <p data-cms-text="sedes.parrafo-18">En Altar, los niños y preadolescentes tienen un espacio propio para conocer a Jesús y hacer amigos.</p>
+            <div class="program-grid">
+              <article class="program-card family-activity" aria-labelledby="family-kids-title">
+                <div class="program-visual" aria-hidden="true">
+                  <img class="program-scene family-activity-photo" src="assets/images/altar-kids-referencial.webp" width="960" height="436" alt="" loading="lazy" decoding="async">
                 </div>
-                <h3 id="agenda-yelp-title"><a class="event-spotlight-link" href="yoelijolapureza.html" target="_blank" rel="noopener noreferrer" data-cms-href="agenda.enlace-yelp"><span data-cms-text="agenda.texto-del-enlace-2">Yo Elijo La Pureza</span><span class="event-spotlight-arrow" aria-hidden="true">↗</span></a></h3>
-                <p data-cms-text="agenda.parrafo">Conoce a los expositores y los temas del congreso. Descarga sus recursos gratuitos.</p>
-              </div>
-            </article>
-            <article class="event-spotlight event-spotlight--cree wow fadeInUp" aria-labelledby="agenda-cree-title">
-              <div class="event-spotlight-visual" data-cms-media-container>
-                <img src="assets/images/agenda-cree-logo.webp" width="900" height="304" alt="" loading="lazy" decoding="async" data-cms-src="agenda.logo-cree" data-cms-alt="agenda.logo-cree-alt">
-              </div>
-              <div class="event-description event-spotlight-copy">
-                <div class="event-spotlight-meta">
-                  <span class="pill" data-cms-text="agenda.texto-5">Ya lo vivimos</span>
-                  <span class="event-spotlight-edition"><span data-cms-text="agenda.texto-4">EDICIÓN</span> <strong data-cms-text="agenda.edicion-cree">2026</strong></span>
+                <div class="program-top"><span class="eyebrow" data-cms-text="agenda.publico-escuela-dominical">Para niños</span></div>
+                <div class="family-activity-copy">
+                  <h4 class="family-activity-title" id="family-kids-title" data-cms-text="sedes.subtitulo-12">Escuela dominical</h4>
+                  <p><span data-cms-text="sedes.parrafo-19">Juegos e historias de la Biblia para conocer a Jesús.</span> <span data-cms-text="agenda.edades-escuela-dominical">Para bebés y niños de 0 a 7 años.</span></p>
                 </div>
-                <h3 id="agenda-cree-title"><a class="event-spotlight-link" href="cree.html" target="_blank" rel="noopener noreferrer" data-cms-href="agenda.enlace-cree"><span data-cms-text="agenda.texto-del-enlace-3">CREE · 30 años de historia</span><span class="event-spotlight-arrow" aria-hidden="true">↗</span></a></h3>
-                <p data-cms-text="agenda.parrafo-2">Celebramos los 30 años de nuestra iglesia en un encuentro presencial.</p>
-              </div>
-            </article>
-            <article class="event-row event-row--optional" data-cms-visible="agenda.evento-adicional.visible" hidden>
-              <div class="event-marker"><span data-cms-text="agenda.evento-adicional.etiqueta"></span><strong data-cms-text="agenda.evento-adicional.marca"></strong></div>
-              <div class="event-description">
-                <span class="pill" data-cms-text="agenda.evento-adicional.estado"></span>
-                <h3><a target="_blank" rel="noopener noreferrer" data-cms-href="agenda.evento-adicional.enlace" data-cms-text="agenda.evento-adicional.titulo"></a></h3>
-                <p data-cms-text="agenda.evento-adicional.descripcion"></p>
-              </div>
-              <a class="round-arrow" target="_blank" rel="noopener noreferrer" data-cms-href="agenda.evento-adicional.enlace" aria-label="Ver información del evento">↗</a>
-            </article>
-          </div>
+                <div class="program-actions family-activity-actions">
+                  <a class="altar-button button-dark" href="#sedes">Ver sedes <span aria-hidden="true">↓</span></a>
+                  <img class="family-activity-logo" src="assets/images/altar-kids-logo.webp" width="500" height="400" alt="Altar Kids" loading="lazy" decoding="async">
+                </div>
+              </article>
+              <article class="program-card family-activity" aria-labelledby="family-tweens-title">
+                <div class="program-visual" aria-hidden="true">
+                  <img class="program-scene family-activity-photo" src="assets/images/altar-tweens-referencial.webp" width="960" height="436" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="program-top"><span class="eyebrow" data-cms-text="agenda.publico-tweens">Para preadolescentes</span></div>
+                <div class="family-activity-copy">
+                  <h4 class="family-activity-title" id="family-tweens-title" data-cms-text="sedes.subtitulo-13">Tweens</h4>
+                  <p><span data-cms-text="sedes.parrafo-20">Conversamos sobre cómo vivir la fe cada día.</span> <span data-cms-text="agenda.edades-tweens">Para chicas y chicos de 7 a 14 años.</span></p>
+                </div>
+                <div class="program-actions family-activity-actions">
+                  <a class="altar-button button-dark" href="#sedes">Ver sedes <span aria-hidden="true">↓</span></a>
+                  <img class="family-activity-logo" src="assets/images/altar-tweens-logo.webp" width="540" height="360" alt="" loading="lazy" decoding="async">
+                </div>
+              </article>
+            </div>
+            <div class="family-sundays-footer">
+              <p><strong>Edades orientativas.</strong> <span data-cms-text="sedes.parrafo-21">Consulta con tu sede el grupo y los horarios.</span></p>
+              <p>Imágenes referenciales</p>
+            </div>
+          </section>
+          <section class="featured-events" aria-labelledby="featured-events-title">
+            <h3 id="featured-events-title" data-cms-text="agenda.titulo-destacados">Encuentros especiales</h3>
+            <div class="event-list">
+              <article class="event-spotlight event-spotlight--yelp wow fadeInUp" aria-labelledby="agenda-yelp-title">
+                <div class="event-spotlight-visual" data-cms-media-container>
+                  <img src="assets/images/agenda-yelp-logo.webp" width="540" height="473" alt="" loading="lazy" decoding="async" data-cms-src="agenda.logo-yelp" data-cms-alt="agenda.logo-yelp-alt">
+                </div>
+                <div class="event-description event-spotlight-copy">
+                  <div class="event-spotlight-meta">
+                    <span class="pill" data-cms-text="agenda.texto-3">Fecha por anunciar</span>
+                    <span class="event-spotlight-edition"><span data-cms-text="agenda.texto-2">PRÓXIMA</span> <strong data-cms-text="agenda.texto-destacado">YELP</strong></span>
+                  </div>
+                  <h4 id="agenda-yelp-title"><a class="event-spotlight-link" href="yoelijolapureza.html" target="_blank" rel="noopener noreferrer" data-cms-href="agenda.enlace-yelp"><span data-cms-text="agenda.texto-del-enlace-2">Yo Elijo La Pureza</span><span class="event-spotlight-arrow" aria-hidden="true">↗</span></a></h4>
+                  <p data-cms-text="agenda.parrafo">Conoce a los expositores y los temas del congreso. Descarga sus recursos gratuitos.</p>
+                </div>
+              </article>
+              <article class="event-spotlight event-spotlight--cree wow fadeInUp" aria-labelledby="agenda-cree-title">
+                <div class="event-spotlight-visual" data-cms-media-container>
+                  <img src="assets/images/agenda-cree-logo.webp" width="900" height="304" alt="" loading="lazy" decoding="async" data-cms-src="agenda.logo-cree" data-cms-alt="agenda.logo-cree-alt">
+                </div>
+                <div class="event-description event-spotlight-copy">
+                  <div class="event-spotlight-meta">
+                    <span class="pill" data-cms-text="agenda.texto-5">Ya lo vivimos</span>
+                    <span class="event-spotlight-edition"><span data-cms-text="agenda.texto-4">EDICIÓN</span> <strong data-cms-text="agenda.edicion-cree">2026</strong></span>
+                  </div>
+                  <h4 id="agenda-cree-title"><a class="event-spotlight-link" href="cree.html" target="_blank" rel="noopener noreferrer" data-cms-href="agenda.enlace-cree"><span data-cms-text="agenda.texto-del-enlace-3">CREE · 30 años de historia</span><span class="event-spotlight-arrow" aria-hidden="true">↗</span></a></h4>
+                  <p data-cms-text="agenda.parrafo-2">Celebramos los 30 años de nuestra iglesia en un encuentro presencial.</p>
+                </div>
+              </article>
+              <article class="event-row event-row--optional" data-cms-visible="agenda.evento-adicional.visible" hidden>
+                <div class="event-marker"><span data-cms-text="agenda.evento-adicional.etiqueta"></span><strong data-cms-text="agenda.evento-adicional.marca"></strong></div>
+                <div class="event-description">
+                  <span class="pill" data-cms-text="agenda.evento-adicional.estado"></span>
+                  <h4><a target="_blank" rel="noopener noreferrer" data-cms-href="agenda.evento-adicional.enlace" data-cms-text="agenda.evento-adicional.titulo"></a></h4>
+                  <p data-cms-text="agenda.evento-adicional.descripcion"></p>
+                </div>
+                <a class="round-arrow" target="_blank" rel="noopener noreferrer" data-cms-href="agenda.evento-adicional.enlace" aria-label="Ver información del evento">↗</a>
+              </article>
+            </div>
+          </section>
           <section class="special-events" data-cms-visible="visibilidad.actividades" aria-labelledby="special-events-title">
             <h3 id="special-events-title" data-cms-text="agenda.subtitulo">Más encuentros durante el año</h3>
             <p data-cms-text="agenda.parrafo-3">Publicamos las fechas y los detalles de cada actividad en las redes de ALTAR.</p>
@@ -553,7 +624,7 @@
               <div class="branch-details-body">
                 <div class="branch-card">
                   <div class="branch-visual">
-                    <img class="branch-photo" src="assets/images/sede-entorno-san-isidro.webp" width="960" height="641" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-san-isidro">
+                    <img class="branch-photo" src="assets/images/sede-san-isidro-fachada-dia.webp?v=retoque-ligero" width="1200" height="688" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-san-isidro">
                     <img class="branch-logo" src="assets/images/altar-logo-sede-san-isidro.webp" width="320" height="320" alt="ALTAR San Isidro" loading="lazy" decoding="async" data-cms-src="sedes.logo-san-isidro" data-cms-alt="sedes.logo-san-isidro-alt">
                   </div>
                   <div class="branch-contact-details">
@@ -577,6 +648,9 @@
                         <a class="branch-social-link" href="https://www.instagram.com/cc.altar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ALTAR San Isidro" title="Instagram de ALTAR San Isidro" data-cms-href="sedes.destino-del-enlace-2" data-cms-aria-label="sedes.etiqueta-accesible-2">
                           <span class="fa-instagram" aria-hidden="true"></span>
                         </a>
+                        <a class="branch-social-link" href="https://www.instagram.com/jovenes.altar.sanisidro/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Jóvenes ALTAR San Isidro" title="Instagram de Jóvenes ALTAR San Isidro" data-cms-href="sedes.instagram-jovenes-san-isidro" data-cms-aria-label="sedes.etiqueta-instagram-jovenes-san-isidro" data-cms-clear-href="hide">
+                          <span class="fa-instagram" aria-hidden="true"></span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -588,7 +662,7 @@
               <div class="branch-details-body">
                 <div class="branch-card">
                   <div class="branch-visual">
-                    <img class="branch-photo" src="assets/images/sede-entorno-chorrillos.webp" width="960" height="720" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-chorrillos">
+                    <img class="branch-photo" src="assets/images/sede-chorrillos-fachada-dia.webp?v=ventanal-altar" width="1200" height="1107" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-chorrillos">
                     <img class="branch-logo" src="assets/images/altar-logo-sede-chorrillos.webp" width="320" height="320" alt="ALTAR Chorrillos" loading="lazy" decoding="async" data-cms-src="sedes.logo-chorrillos" data-cms-alt="sedes.logo-chorrillos-alt">
                   </div>
                   <div class="branch-contact-details">
@@ -622,7 +696,7 @@
               <div class="branch-details-body">
                 <div class="branch-card">
                   <div class="branch-visual">
-                    <img class="branch-photo" src="assets/images/sede-entorno-san-martin.webp?v=plaza-bicentenario" width="960" height="641" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-san-martin">
+                    <img class="branch-photo" src="assets/images/sede-san-martin-fachada-dia.webp?v=pista-retocada" width="1200" height="907" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-san-martin">
                     <img class="branch-logo" src="assets/images/altar-logo-sede-san-martin.webp" width="320" height="320" alt="ALTAR San Martín" loading="lazy" decoding="async" data-cms-src="sedes.logo-san-martin" data-cms-alt="sedes.logo-san-martin-alt">
                   </div>
                   <div class="branch-contact-details">
@@ -655,7 +729,7 @@
               <div class="branch-details-body">
                 <div class="branch-card">
                   <div class="branch-visual">
-                    <img class="branch-photo" src="assets/images/sede-entorno-reynoso.webp?v=paseo-nocturno" width="960" height="720" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-reynoso">
+                    <img class="branch-photo" src="assets/images/sede-reynoso-fachada-atardecer.webp" width="960" height="640" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-reynoso">
                     <img class="branch-logo" src="assets/images/altar-logo-sede-reynoso.webp" width="320" height="320" alt="ALTAR Carmen de la Legua" loading="lazy" decoding="async" data-cms-src="sedes.logo-reynoso" data-cms-alt="sedes.logo-reynoso-alt">
                   </div>
                   <div class="branch-contact-details">
@@ -691,7 +765,7 @@
               <div class="branch-details-body">
                 <div class="branch-card">
                   <div class="branch-visual">
-                    <img class="branch-photo" src="assets/images/sede-entorno-mirones.webp" width="960" height="720" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-mirones">
+                    <img class="branch-photo" src="assets/images/sede-mirones-fachada-dia.webp" width="1200" height="1040" alt="" loading="lazy" decoding="async" data-cms-src="sedes.foto-mirones">
                     <img class="branch-logo" src="assets/images/altar-logo-sede-mirones.webp" width="320" height="320" alt="ALTAR Mirones" loading="lazy" decoding="async" data-cms-src="sedes.logo-mirones" data-cms-alt="sedes.logo-mirones-alt">
                   </div>
                   <div class="branch-contact-details">
@@ -720,59 +794,33 @@
               </div>
             </details>
           </div>
-          <details class="family-sundays family-ministries" id="domingos-en-familia" data-cms-visible="visibilidad.domingos-en-familia">
-            <summary id="family-sundays-title"><span data-cms-text="sedes.subtitulo-11">Domingos en familia</span><span aria-hidden="true">+</span></summary>
-            <div class="family-ministries-body">
-            <p data-cms-text="sedes.parrafo-18">Además de la prédica, los más pequeños y los preadolescentes tienen sus propios espacios.</p>
-            <div class="activity-grid">
-              <div class="activity-panel">
-                <h4 data-cms-text="sedes.subtitulo-12">Escuela dominical</h4>
-                <p data-cms-text="sedes.parrafo-19">Un espacio para bebés y niños pequeños.</p>
-              </div>
-              <div class="activity-panel">
-                <h4 data-cms-text="sedes.subtitulo-13">Tweens</h4>
-                <p data-cms-text="sedes.parrafo-20">Un encuentro para preadolescentes.</p>
-              </div>
-            </div>
-            <p class="family-sundays-note" data-cms-text="sedes.parrafo-21">Consulta con tu sede las edades y los horarios de cada grupo.</p>
-            </div>
-          </details>
-          <details class="branch-photo-credits">
-            <summary>Créditos de las fotos</summary>
-            <p>Fotografías redimensionadas y encuadradas para el sitio.</p>
-            <ul>
-              <li>San Isidro · <a href="https://commons.wikimedia.org/wiki/File:Bosque_El_Olivar%2C_recorrido_peatonal.jpg">Foto de Futuropopular</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-              <li>Chorrillos · <a href="https://commons.wikimedia.org/wiki/File:Atardecer_en_la_playa_Agua_Dulce_de_Chorrillos.jpg">Foto de Afrikaeditx</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-              <li>San Martín de Porres · <a href="https://commons.wikimedia.org/wiki/File:Obra_gesti%C3%B3n_de_Julio_Chavez_Plaza_Bicentenario.jpg">Foto de Mariodg1994</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-              <li>Reynoso · <a href="https://commons.wikimedia.org/wiki/File:Av._Morales_Duarez_1432_-_panoramio.jpg">Foto de Yullinori</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-              <li>Mirones · <a href="https://commons.wikimedia.org/wiki/File:Lima%2C_Peru_-_Park_of_the_Exposition.jpg">Foto de Stvabod</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-            </ul>
-          </details>
         </div>
       </section>
 
-      <section class="page-section altar-section visitor-registration-section" id="bienvenido" aria-labelledby="visitor-registration-title">
+      <section class="page-section altar-section visitor-registration-section" id="bienvenido" aria-label="Contacto con Altar">
         <div class="altar-container">
           <div class="visitor-registration">
-            <div class="visitor-registration-photo" aria-hidden="true">
-              <img src="assets/images/altar-aniversario-celebracion.webp" width="960" height="602" alt="" loading="lazy" decoding="async">
-            </div>
-            <div class="visitor-registration-body">
+            <header class="visitor-registration-welcome" data-cms-visible="visibilidad.primera-visita">
+              <div class="visitor-registration-photo" aria-hidden="true">
+                <img src="assets/images/altar-aniversario-celebracion.webp" width="960" height="602" alt="" loading="lazy" decoding="async">
+              </div>
+              <span class="eyebrow" data-cms-text="primera-visita.texto">¿Es tu primera vez?</span>
+              <h2 id="visit-title" data-cms-text="primera-visita.titulo primera-visita.titulo-2" data-cms-combined="primera-visita.titulo-completo">Ven como eres.<br>Caminemos juntos.</h2>
+              <p data-cms-text="primera-visita.parrafo">Queremos conocerte y acompañarte en tu camino con Jesús.</p>
+            </header>
+            <section class="visitor-registration-body" aria-labelledby="visitor-registration-title">
               <header class="visitor-registration-heading">
-                <h2 id="visitor-registration-title" data-cms-text="registro.titulo">Regístrate en ALTAR</h2>
-                <p id="visitor-required-note">Los campos con * son obligatorios.</p>
+                <h2 id="visitor-registration-title" data-cms-text="registro.titulo">Hablemos</h2>
+                <p id="visitor-required-note" hidden>Déjanos tus datos y te contactaremos para ayudarte a participar. Los campos con * son obligatorios.</p>
               </header>
-              <noscript><p class="visitor-unavailable">Para registrarte, activa JavaScript o <a href="https://wa.me/51904803980" target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a>.</p></noscript>
+              <noscript><p class="visitor-unavailable">Escríbenos por WhatsApp para coordinar tu visita o saber cómo participar en Altar.</p></noscript>
               <p class="visitor-form-status" role="status" aria-live="polite" data-visitor-status></p>
               <div class="visitor-unavailable" data-visitor-unavailable hidden>
                 <p role="status" tabindex="-1" data-visitor-unavailable-message></p>
-                <div class="visitor-notice-actions">
-                  <button class="text-link" type="button" data-visitor-retry>Reintentar</button>
-                  <a class="text-link" href="https://wa.me/51904803980?text=Hola%2C%20es%20mi%20primera%20vez%20en%20ALTAR." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp <span aria-hidden="true">↗</span></a>
-                </div>
+                <button class="text-link visitor-retry" type="button" data-visitor-retry>Reintentar el registro</button>
               </div>
               <p class="visitor-form-error" role="alert" tabindex="-1" data-visitor-error hidden></p>
-              <form class="visitor-form" data-visitor-form aria-labelledby="visitor-registration-title" aria-describedby="visitor-required-note" method="post" action="/api/public/visitors" novalidate>
+              <form class="visitor-form" data-visitor-form hidden aria-labelledby="visitor-registration-title" aria-describedby="visitor-required-note" method="post" action="/api/public/visitors" novalidate>
                 <fieldset class="visitor-fields" disabled>
                   <legend class="visually-hidden">Datos de registro</legend>
                   <div class="visitor-contact-fields">
@@ -813,19 +861,16 @@
                 </fieldset>
               </form>
               <button class="text-link visitor-restart" type="button" data-visitor-new hidden>Empezar otro registro</button>
+              <div class="visitor-contact-actions">
+                <a class="altar-button visitor-whatsapp" href="https://wa.me/51904803980?text=Hola%2C%20quisiera%20participar%20en%20ALTAR." target="_blank" rel="noopener noreferrer" data-cms-href="primera-visita.destino-del-enlace" data-cms-text="primera-visita.texto-del-enlace">Contáctanos por WhatsApp <span class="arrow-icon" aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+            <div class="visit-questions" role="region" aria-label="Preguntas sobre tu primera visita" data-cms-visible="visibilidad.primera-visita">
+              <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado">¿Cuándo nos reunimos? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-2 primera-visita.parrafo-3" data-cms-combined="primera-visita.respuesta-horarios" data-cms-combined-link>En San Isidro nos reunimos los domingos a las 11:00 a. m. y 5:00 p. m. Encuentra las direcciones y los horarios de todas las sedes en <a href="#sedes" data-cms-text="primera-visita.texto-del-enlace-2">Encuentra tu sede</a>. También compartimos en casas de vida durante la semana.</p></details>
+              <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado-2">¿Hay actividades para niños y preadolescentes? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-4 primera-visita.parrafo-5" data-cms-combined="primera-visita.respuesta-actividades" data-cms-combined-link>Sí. Conoce la Escuela dominical y Tweens en <a href="#domingos-en-familia" data-cms-text="primera-visita.texto-del-enlace-3">Domingos en familia</a>.</p></details>
+              <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado-3">¿Dónde puedo ver los mensajes? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-6 primera-visita.parrafo-7" data-cms-combined="primera-visita.respuesta-mensajes" data-cms-combined-link>Encuentra las prédicas y enseñanzas en nuestro <a href="https://www.youtube.com/@AltarComunidadCristiana" target="_blank" rel="noopener noreferrer" data-cms-href="primera-visita.destino-del-enlace-2" data-cms-text="primera-visita.texto-del-enlace-4">canal oficial de YouTube</a>.</p></details>
+              <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado-4">¿Cómo puedo conocer los cursos? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-8 primera-visita.parrafo-9" data-cms-combined="primera-visita.respuesta-cursos" data-cms-combined-link>En la sección <a href="#crecer" data-cms-text="primera-visita.texto-del-enlace-5">Sigue creciendo</a> puedes conocer Charisma y El camino del discípulo. Escríbenos por WhatsApp para consultar las próximas convocatorias y los detalles de cada curso.</p></details>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="page-section altar-section first-visit-section" data-cms-visible="visibilidad.primera-visita" aria-labelledby="visit-title">
-        <div class="altar-container visit-grid">
-          <div><span class="eyebrow" data-cms-text="primera-visita.texto">¿Es tu primera vez?</span><h2 class="wow linesAnimIn" data-splitting="lines" id="visit-title" data-cms-text="primera-visita.titulo primera-visita.titulo-2" data-cms-combined="primera-visita.titulo-completo">Ven como eres.<br>Caminemos juntos.</h2><p data-cms-text="primera-visita.parrafo">Queremos conocerte y acompañarte en tu camino con Jesús.</p><a class="altar-button button-light" href="https://wa.me/51904803980" target="_blank" rel="noopener noreferrer" data-btn-animate="y" data-cms-href="primera-visita.destino-del-enlace" data-cms-text="primera-visita.texto-del-enlace">Contáctanos por WhatsApp <span class="arrow-icon" aria-hidden="true">↗</span></a></div>
-          <div class="visit-questions">
-            <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado">¿Cuándo nos reunimos? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-2 primera-visita.parrafo-3" data-cms-combined="primera-visita.respuesta-horarios" data-cms-combined-link>En San Isidro nos reunimos los domingos a las 11:00 a. m. y 5:00 p. m. Encuentra las direcciones y los horarios de todas las sedes en <a href="#sedes" data-cms-text="primera-visita.texto-del-enlace-2">Encuentra tu sede</a>. También compartimos en casas de vida durante la semana.</p></details>
-            <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado-2">¿Hay actividades para niños y preadolescentes? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-4 primera-visita.parrafo-5" data-cms-combined="primera-visita.respuesta-actividades" data-cms-combined-link>Sí. Conoce la Escuela dominical y Tweens en <a href="#domingos-en-familia" data-cms-text="primera-visita.texto-del-enlace-3">Domingos en familia</a>.</p></details>
-            <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado-3">¿Dónde puedo ver los mensajes? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-6 primera-visita.parrafo-7" data-cms-combined="primera-visita.respuesta-mensajes" data-cms-combined-link>Encuentra las prédicas y enseñanzas en nuestro <a href="https://www.youtube.com/@AltarComunidadCristiana" target="_blank" rel="noopener noreferrer" data-cms-href="primera-visita.destino-del-enlace-2" data-cms-text="primera-visita.texto-del-enlace-4">canal oficial de YouTube</a>.</p></details>
-            <details class="altar-accordion"><summary data-cms-text="primera-visita.pregunta-o-encabezado-4">¿Cómo puedo conocer los cursos? <span aria-hidden="true">+</span></summary><p data-cms-text="primera-visita.parrafo-8 primera-visita.parrafo-9" data-cms-combined="primera-visita.respuesta-cursos" data-cms-combined-link>En la sección <a href="#crecer" data-cms-text="primera-visita.texto-del-enlace-5">Sigue creciendo</a> puedes conocer Charisma y El camino del discípulo. Escríbenos por WhatsApp para consultar las próximas convocatorias y los detalles de cada curso.</p></details>
           </div>
         </div>
       </section>
@@ -905,6 +950,6 @@
   <script src="assets/js/preferences.js"></script>
   <script src="assets/vendor/resonance/js/all.js"></script>
   <script src="assets/js/content.js"></script>
-  <script src="assets/js/altar.js"></script>
+  <script src="assets/js/altar.js?v=editor-preview"></script>
 </body>
 </html>

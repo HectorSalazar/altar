@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#181818">
+  <meta name="theme-color" content="#21102f">
   <meta name="description" content="Yo Elijo la Pureza: congreso sobre sexualidad, identidad y relaciones. Conoce a los expositores, explora los temas y descarga recursos gratuitos." data-cms-content="metadatos.descripcion">
   <meta property="og:title" content="Yo Elijo la Pureza · ALTAR" data-cms-content="metadatos.titulo-al-compartir">
   <meta property="og:description" content="Verdad, esperanza y propósito para esta generación. Congreso YELP y recursos gratuitos." data-cms-content="metadatos.descripcion-al-compartir">
@@ -13,14 +13,15 @@
   <title>Yo Elijo la Pureza · ALTAR Comunidad Cristiana</title>
   <link rel="icon" href="../assets/images/favicon-32.png" sizes="32x32">
   <link rel="stylesheet" href="../assets/fonts/altar-brand.css">
-  <link rel="stylesheet" href="../assets/css/yelp.css">
+  <link rel="stylesheet" href="../assets/css/yelp.css?v=texturas-yelp">
   <link rel="stylesheet" href="../assets/css/altar-navbar.css">
   <script src="../assets/js/altar-event-navbar.js" defer></script>
-  <script src="../assets/js/yelp.js" defer></script>
-  <script src="../assets/js/cms.js" data-page="yelp" defer></script>
+  <script src="../assets/js/cms.js?v=editor-preview-navigation" data-page="yelp" defer></script>
+  <script src="../assets/js/altar-video-opening.js" defer></script>
+  <script src="../assets/js/yelp.js?v=intro-compartido" defer></script>
   <link rel="stylesheet" href="../assets/css/altar-footer.css">
 </head>
-<body>
+<body class="yelp-page">
   <a class="yelp-skip" href="#contenido">Ir al contenido</a>
   <header class="altar-event-header">
     <div class="altar-event-navbar">
@@ -52,7 +53,7 @@
   </header>
   <main id="contenido">
     <section class="yelp-hero" aria-labelledby="yelp-titulo" data-cms-background="portada.fondo-de-portada-en-escritorio" data-cms-background-mobile="portada.fondo-de-portada-en-movil">
-      <h1 id="yelp-titulo" class="yelp-sr-only" data-cms-text="portada.titulo-principal">Yo Elijo la Pureza 2026</h1>
+      <h1 id="yelp-titulo" class="yelp-sr-only" data-cms-text="portada.titulo-principal">Yo Elijo la Pureza</h1>
       <div class="yelp-hero-content">
         <picture class="yelp-hero-logo">
           <source media="(max-width: 600px)" srcset="../assets/images/yelp/logo.webp" data-cms-srcset="portada.logotipo-de-yelp-para-movil">
@@ -60,7 +61,7 @@
         </picture>
         <picture class="yelp-hero-art">
           <source media="(max-width: 600px)" srcset="../assets/images/yelp/intro.webp" data-cms-srcset="portada.afiche-de-yelp-para-movil">
-          <img src="../assets/images/yelp/hero-art-original.png" width="3590" height="1837" alt="Afiche de YELP 2026. 28 y 29 de julio en Catedral de Fe, avenida Guzmán Blanco 350, Lima. 2 Corintios 5:17." fetchpriority="high" data-cms-src="portada.imagen-2" data-cms-alt="portada.texto-alternativo">
+          <img src="../assets/images/yelp/hero-art-original.png" width="3590" height="1837" alt="Congreso de sexualidad. De modo que si alguno está en Cristo, nueva criatura es. Las cosas viejas pasaron. He aquí todas son hechas nuevas. 2 Corintios 5:17." fetchpriority="high" data-cms-src="portada.imagen-2" data-cms-alt="portada.texto-alternativo">
         </picture>
       </div>
     </section>
@@ -73,11 +74,13 @@
           <p class="yelp-intro-note" data-cms-text="presentacion.parrafo-3 presentacion.parrafo-4">Consulta las próximas fechas con <a href="#contacto" data-cms-text="presentacion.texto-del-enlace">el equipo de YELP</a>.</p>
         </div>
         <figure class="yelp-intro-media" data-cms-media-container>
-          <video class="yelp-intro-video" width="1920" height="1080" controls playsinline preload="none" poster="../assets/images/yelp/video-presentacion-portada.jpg" aria-label="Video de presentación de Yo Elijo la Pureza" data-cms-poster="video.portada-del-video" data-cms-src="presentacion.video">
-            <source src="../assets/videos/yelp-presentacion.mp4" type="video/mp4">
-            <a href="../assets/videos/yelp-presentacion.mp4" data-cms-href="presentacion.video" data-cms-clear-href>Ver el video de presentación de YELP</a>
-          </video>
-          <figcaption><span data-cms-text="presentacion.texto">Video de presentación</span><span data-cms-text="presentacion.texto-2">24 s</span></figcaption>
+          <div class="yelp-intro-frame">
+            <video class="yelp-intro-video" width="1920" height="1080" controls playsinline preload="none" poster="../assets/images/yelp/video-presentacion-portada.jpg" aria-label="Video de presentación de Yo Elijo la Pureza" tabindex="0" data-cms-poster="video.portada-del-video" data-cms-src="presentacion.video">
+              <source src="../assets/videos/yelp-presentacion.mp4" type="video/mp4">
+              <a href="../assets/videos/yelp-presentacion.mp4" data-cms-href="presentacion.video" data-cms-clear-href>Ver el video de presentación de YELP</a>
+            </video>
+            <video class="yelp-video-opening" data-altar-opening-src="../assets/videos/altar-presentacion-intro.mp4" poster="../assets/images/altar-intro-final.webp" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+          </div>
         </figure>
       </div>
     </section>
@@ -135,7 +138,7 @@
           <div><span class="yelp-eyebrow" data-cms-text="recursos.texto-2">Un libro para niños</span><h3 class="yelp-sr-only" id="valientes-titulo" data-cms-text="recursos.subtitulo">Pequeños Valientes</h3><img class="yelp-resource-title" src="../assets/images/yelp/pequenos-valientes-titulo.webp" width="1130" height="551" alt="Pequeños Valientes" loading="lazy" data-cms-src="recursos.imagen-2" data-cms-alt="recursos.texto-alternativo-2"><img class="yelp-resource-campaign" src="../assets/images/yelp/escape-titulo.webp" width="878" height="481" alt="Todos contra el abuso infantil" loading="lazy" data-cms-src="recursos.imagen-3" data-cms-alt="recursos.texto-alternativo-3"><p data-cms-text="recursos.parrafo">Identidad y prevención del abuso infantil.</p><a class="yelp-button" href="../assets/downloads/yelp-pequenos-valientes.pdf" download="Pequenos-Valientes.pdf" data-cms-href="recursos.destino-del-enlace" data-cms-clear-href="hide" data-cms-text="recursos.texto-del-enlace">Descargar Pequeños Valientes <span aria-hidden="true">↓</span></a><span class="yelp-file-info" data-cms-text="recursos.texto-3">PDF · 18 MB · Descarga gratuita</span></div>
         </article>
         <article class="yelp-resource" aria-labelledby="escape-titulo">
-          <img class="yelp-resource-image" src="../assets/images/yelp/escape.webp" width="1000" height="867" alt="Libro Escape" loading="lazy" data-cms-src="recursos.imagen-4" data-cms-alt="recursos.texto-alternativo-4">
+          <img class="yelp-resource-image" src="../assets/images/yelp/escape-sin-fondo.webp" width="1347" height="1167" alt="Libro Escape" loading="lazy" data-cms-src="recursos.imagen-4" data-cms-alt="recursos.texto-alternativo-4">
           <div><span class="yelp-eyebrow" data-cms-text="recursos.texto-4">Una lectura para tu camino</span><h3 id="escape-titulo" data-cms-text="recursos.subtitulo-2">Escape</h3><p data-cms-text="recursos.parrafo-2">Un recurso sobre pureza, libertad y restauración en Jesús.</p><a class="yelp-button" href="../assets/downloads/yelp-escape.pdf" download="Escape.pdf" data-cms-href="recursos.destino-del-enlace-2" data-cms-clear-href="hide" data-cms-text="recursos.texto-del-enlace-2">Descargar Escape <span aria-hidden="true">↓</span></a><span class="yelp-file-info" data-cms-text="recursos.texto-5">PDF · 24 MB · Descarga gratuita</span></div>
         </article>
       </div>

@@ -226,8 +226,6 @@ body.altar-site{font-family:var(--font-global);font-size:17px;line-height:1.7}
     margin-top: clamp(42px, 6vw, 76px);
 }
 .family-sundays {
-    max-width: 1060px;
-    margin-inline: auto;
     scroll-margin-top: 100px;
 }
 .special-events h3,
@@ -336,7 +334,7 @@ body.altar-site{font-family:var(--font-global);font-size:17px;line-height:1.7}
 .featured-message:has(>.message-thumbnail[data-cms-media-removed]){grid-template-columns:minmax(0,1fr) auto}
 .book-display:after{background:#d5cbbc}
 .branches-section{background:#f6f7f5}
-.branches-accordion{max-width:1060px;margin:60px auto 0}
+.branches-accordion{margin-top:60px}
 .branch-accordion{border-top:1px solid #d9dcd5}
 .branch-accordion:last-child{border-bottom:1px solid #d9dcd5}
 .branch-accordion[open]{background:#fff}

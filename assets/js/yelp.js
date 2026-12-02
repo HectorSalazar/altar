@@ -69,4 +69,17 @@
   motion.addEventListener('change', schedule);
   wide.addEventListener('change', schedule);
   render();
+
+  const frame = document.querySelector('.yelp-intro-frame');
+  const video = frame?.querySelector('.yelp-intro-video');
+  const opening = frame && window.ALTAR_VIDEO_OPENING?.(frame);
+  if (video && opening) {
+    frame.addEventListener('pointerdown', opening.finish, { once: true });
+    frame.addEventListener('focusin', opening.finish, { once: true });
+    video.addEventListener('play', opening.finish, { once: true });
+    Promise.resolve(window.ALTAR_CMS?.ready).then(() => {
+      if (video.hasAttribute('data-cms-media-removed')) opening.finish();
+      else opening.observe();
+    });
+  }
 })();

@@ -13,7 +13,7 @@
 
   function bindVideoLink(link) {
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (window.ALTAR_CMS?.preview || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const id = youtubeId(link.href);
       if (!id) return;
       event.preventDefault();
@@ -32,19 +32,20 @@
   }
   document.querySelectorAll('[data-youtube-link]').forEach(bindVideoLink);
 
-  function syncPastorPhotos() {
+  function syncPastorCards() {
     document.querySelectorAll('.pastor-card[data-pastor-slot]').forEach(card => {
+      const name = card.querySelector('h3').textContent.trim();
+      card.hidden = !name;
       const image = card.querySelector('img');
-      const pending = !image || image.getAttribute('src')?.includes('altar-isotype-black.png');
-      card.classList.toggle('is-pending', Boolean(pending));
-      if (image && !pending && !image.alt.trim()) {
-        image.alt = card.querySelector('h3')?.textContent.trim() || 'Equipo pastoral de ALTAR';
-      }
+      const source = image.getAttribute('src');
+      const showPhoto = source && !source.includes('altar-isotype-black.png');
+      image.closest('figure').hidden = !showPhoto;
+      if (showPhoto && !image.alt.trim()) image.alt = name;
     });
   }
-  syncPastorPhotos();
-  window.ALTAR_CMS?.ready.then(fields => {
-    syncPastorPhotos();
+  syncPastorCards();
+  function render(fields) {
+    syncPastorCards();
     document.querySelectorAll('[data-secondary-video-key]').forEach(pending => {
       const href = fields[pending.dataset.secondaryVideoKey];
       if (!youtubeId(href)) return;
@@ -67,5 +68,7 @@
       bindVideoLink(link);
       pending.replaceWith(link);
     });
-  });
+  }
+  window.ALTAR_CMS?.ready.then(render);
+  document.addEventListener('altar:cms-preview-update', event => render(event.detail.fields));
 })();

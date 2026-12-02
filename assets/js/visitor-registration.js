@@ -14,6 +14,8 @@
   const maritalOther = form.querySelector('[data-marital-other]');
   const childrenAges = form.querySelector('[data-children-ages]');
   const storageKey = 'altar.visitor.submission-id';
+  const formUnavailable = 'Por ahora, el formulario no está disponible. Escríbenos por WhatsApp y te ayudamos con tu registro.';
+  const submissionUnconfirmed = 'No pudimos confirmar el envío de tu registro. Puedes reintentar con los mismos datos o escribirnos por WhatsApp.';
   const { protocol, hostname, port } = window.location;
   const livePreviewApi = protocol === 'http:' && port === '5500' && ['127.0.0.1', 'localhost'].includes(hostname)
     ? `http://${hostname}:8180` : '';
@@ -57,7 +59,7 @@
       const data = await response.json().catch(() => null);
       if (!response.ok || !data || typeof data !== 'object') {
         const failure = new Error(typeof data?.error === 'string' ? data.error : 'No se pudo completar la solicitud.');
-        failure.status = response.status;
+        if (!response.ok) failure.status = response.status;
         throw failure;
       }
       return data;
@@ -88,9 +90,19 @@
     error.focus({ preventScroll: false });
   }
 
+  function setFormVisible(visible) {
+    form.hidden = !visible;
+    requiredNote.hidden = !visible;
+  }
+
   function showUnavailable(message) {
-    unavailable.hidden = false;
+    token = '';
+    fields.disabled = true;
+    setFormVisible(false);
+    error.hidden = true;
+    restart.hidden = true;
     unavailableMessage.textContent = message;
+    unavailable.hidden = false;
   }
 
   function syncConditionalFields() {
@@ -109,18 +121,18 @@
     loading = true;
     retry.disabled = true;
     fields.disabled = true;
+    setFormVisible(false);
     unavailable.hidden = true;
     status.textContent = 'Preparando el formulario…';
     try {
       token = await prepareToken();
       fields.disabled = sending;
       syncConditionalFields();
-      status.textContent = '';
+      setFormVisible(true);
     } catch {
-      token = '';
-      showUnavailable('El registro no está disponible en este momento.');
-      status.textContent = '';
+      showUnavailable(submissionId ? submissionUnconfirmed : formUnavailable);
     } finally {
+      status.textContent = '';
       loading = false;
       retry.disabled = false;
     }
@@ -131,8 +143,15 @@
     timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit',
   }).formatToParts(new Date()).filter(part => part.type !== 'literal').map(part => [part.type, part.value]));
   form.elements.namedItem('birth_date').max = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+  if (window.ALTAR_CMS?.preview) {
+    fields.disabled = false;
+    setFormVisible(true);
+    syncConditionalFields();
+    form.addEventListener('change', syncConditionalFields);
+    return;
+  }
   if (hostname.endsWith('.github.io')) {
-    showUnavailable('En esta versión, coordinamos tu registro por WhatsApp.');
+    showUnavailable('Escríbenos por WhatsApp y te ayudamos con tu registro.');
     retry.hidden = true;
     return;
   }
@@ -165,11 +184,12 @@
     restart.hidden = true;
     status.textContent = '';
     status.classList.remove('visitor-success');
-    form.hidden = false;
-    requiredNote.hidden = false;
     syncConditionalFields();
     if (!token) void prepare();
-    else form.elements.namedItem('full_name').focus();
+    else {
+      setFormVisible(true);
+      form.elements.namedItem('full_name').focus();
+    }
   });
 
   form.addEventListener('submit', async event => {
@@ -208,8 +228,7 @@
       completed = true;
       forgetSubmissionId();
       form.reset();
-      form.hidden = true;
-      requiredNote.hidden = true;
+      setFormVisible(false);
       restart.hidden = true;
       status.textContent = typeof response.message === 'string' ? response.message : '¡Bienvenido a casa! Recibimos tus datos.';
       status.classList.add('visitor-success');
@@ -225,8 +244,8 @@
       } else if (failure.status === 409) {
         showError(failure.message);
         restart.hidden = false;
-      } else if (failure.name === 'AbortError' || !failure.status || failure.status >= 500) {
-        showUnavailable('No pudimos confirmar el envío. Tus datos siguen en el formulario.');
+      } else if (!failure.status || [404, 405, 408].includes(failure.status) || failure.status >= 500) {
+        showUnavailable(submissionUnconfirmed);
         unavailableMessage.focus();
       } else showError(failure.message);
     } finally {

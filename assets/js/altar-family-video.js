@@ -56,7 +56,7 @@
     const id = youtubeId(youtube?.getAttribute('href'));
     const configuredSource = videoSource();
     const src = preview && configuredSource && new URL(configuredSource).origin !== location.origin ? null : configuredSource;
-    const image = window.ALTAR_CMS?.publicUrl(fields?.['sobre-nosotros.imagen']);
+    const image = window.ALTAR_CMS?.publicUrl(fields?.['sobre-nosotros.imagen'] ?? trigger.dataset.familyPoster);
     const poster = image && !oldCoverImages.has(image) ? image : null;
     if (id && !src) trigger.href = `https://www.youtube.com/watch?v=${id}`;
     if (preview) {

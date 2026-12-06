@@ -49,6 +49,13 @@ for (const page of pages) {
     }
     if (target.endsWith('.css')) checkCss(target);
   }
+  for (const [, srcset] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const candidate of srcset.split(',')) {
+      const [reference] = candidate.trim().split(/\s+/);
+      assert.ok(reference, `Candidato de imagen vacío en ${page}`);
+      if (!isExternal(reference)) localTarget(file, reference);
+    }
+  }
   for (const [, id] of html.matchAll(/aria-(?:controls|labelledby|describedby)="([^"]+)"/g)) {
     for (const token of id.split(' ')) assert.ok(ids.includes(token), `Referencia accesible inexistente en ${page}: ${token}`);
   }

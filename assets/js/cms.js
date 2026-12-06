@@ -301,11 +301,19 @@
       document.querySelectorAll(`[${binding}]`).forEach(element => {
         const value = fields[element.getAttribute(binding)];
         const isUrl = ['src', 'srcset', 'href', 'poster'].includes(attribute) || element.getAttribute('property') === 'og:image';
+        const content = isUrl ? publicUrl(value, attribute === 'href') : value;
+        if (attribute === 'src' && element instanceof HTMLImageElement && element.srcset && !element.hasAttribute('data-cms-srcset')) {
+          const original = new URL(element.getAttribute('src') ?? '', document.baseURI);
+          const replacement = content ? new URL(content) : null;
+          // Static candidates belong to the original photo, not to a CMS replacement.
+          if (value === '' || (replacement && (replacement.origin !== original.origin || replacement.pathname !== original.pathname))) {
+            element.removeAttribute('srcset');
+          }
+        }
         if (isUrl && value === '') {
           removeMediaBinding(element, attribute, pictures);
           return;
         }
-        const content = isUrl ? publicUrl(value, attribute === 'href') : value;
         if (typeof content === 'string') element.setAttribute(attribute, content);
       });
     }

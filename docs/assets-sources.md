@@ -35,6 +35,12 @@ Fuentes públicas y archivos facilitados para el sitio. Actualización: 10 de no
 
 Los archivos AVIF conservan el formato entregado por Wix. La extensión PNG que aparece en algunas URL de origen no refleja el tipo de contenido entregado por el servidor.
 
+### Optimización de imágenes del 6 de diciembre de 2026
+
+Los derivados WebP de logos, del afiche transparente de YELP y del arte de El camino del discípulo conservan los píxeles de sus originales. Las fotografías y los fondos se recodificaron con sus dimensiones originales. Las URL anteriores de los PNG y JPG siguen disponibles para publicaciones del editor que ya las usen.
+
+Las variantes `-movil.webp` de Sedes se derivan de las mismas cinco fotografías de fachada. Se ajustaron a 720 píxeles de ancho con las proporciones originales. El navegador elige el tamaño según el dispositivo y solicita cada foto al abrir su ficha. Las dos portadas de Librería conservan AVIF por su transparencia y su menor tamaño. Los iconos del navegador conservan el formato PNG.
+
 ### Domingos en familia
 
 | Archivo | Origen |

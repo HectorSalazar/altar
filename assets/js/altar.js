@@ -25,6 +25,18 @@
     });
   });
 
+  // A closed accordion stays lazy. When opened, request its images immediately.
+  document.querySelectorAll('.branch-accordion').forEach(accordion => {
+    function loadOpenBranch() {
+      if (!accordion.open) return;
+      accordion.querySelectorAll('.branch-visual img[loading="lazy"][src]').forEach(image => {
+        image.loading = 'eager';
+      });
+    }
+    accordion.addEventListener('toggle', loadOpenBranch);
+    loadOpenBranch();
+  });
+
   const programDialog = document.getElementById('program-dialog');
   const programContact = document.getElementById('program-dialog-contact');
   const defaultProgramContact = programContact.href;

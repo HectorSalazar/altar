@@ -52,7 +52,7 @@ a:focus-visible,.yelp-intro-video:focus-visible{outline:3px solid var(--yelp-foc
   position: relative;
   height: calc(729 * var(--cover-unit));
   padding-top: calc(32 * var(--cover-unit));
-  background: #320659 var(--cms-background, url('../images/yelp/hero-original.png')) center / cover no-repeat;
+  background: #320659 var(--cms-background, url('../images/yelp/hero-original.webp')) center / cover no-repeat;
   overflow: hidden;
 }
 @media (width > 1024px) {
@@ -84,7 +84,7 @@ a:focus-visible,.yelp-intro-video:focus-visible{outline:3px solid var(--yelp-foc
 }
 /* The original posters place the event date and venue below this line. */
 @media (width > 600px) {
-  .yelp-hero-art img[src$="/yelp/hero-art-original.png"] {
+  .yelp-hero-art img[src*="/yelp/hero-art-original."] {
     clip-path: inset(0 0 39%);
   }
 }

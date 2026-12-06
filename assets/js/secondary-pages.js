@@ -38,7 +38,7 @@
       card.hidden = !name;
       const image = card.querySelector('img');
       const source = image.getAttribute('src');
-      const showPhoto = source && !source.includes('altar-isotype-black.png');
+      const showPhoto = source && !source.includes('altar-isotype-black.');
       image.closest('figure').hidden = !showPhoto;
       if (showPhoto && !image.alt.trim()) image.alt = name;
     });
